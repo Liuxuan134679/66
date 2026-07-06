@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
@@ -22,7 +22,7 @@
 </head>
 
 <body>
-  <a class="skip-link" href="#home">跳到主内容</a>
+  <a class="skip-link" href="#home" data-i18n="skip">跳到主内容</a>
   <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
   <svg class="redline-layer" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
     <path class="redline redline--strong" d="M4.4 4.5 V24.5 C4.4 27.5 5.3 29.2 6.8 31 V72.5 C6.8 75 5.7 76.5 4.1 78 L7.1 81.5 C9.2 84 10.2 87.2 10.2 96" />
@@ -60,18 +60,23 @@
 
   <header class="nav" id="nav">
     <div class="container nav__inner">
-      <a class="nav__brand" href="#home" aria-label="返回首页">
-        <span class="nav__name">刘炫<span class="nav__dot">.</span></span>
-        <span class="nav__role">游戏 / 客户端程序员</span>
+      <a class="nav__brand" href="#home" aria-label="返回首页" data-i18n-attr="aria-label:nav.homeLabel">
+        <span class="nav__name"><span data-i18n="nav.name">刘炫</span><span class="nav__dot">.</span></span>
+        <span class="nav__role" data-i18n="nav.role">游戏 / 客户端程序员</span>
       </a>
-      <nav class="nav__links" id="navLinks" aria-label="主导航">
-        <a href="#about"><span class="nav__idx mono">01</span>关于</a>
-        <a href="#skills"><span class="nav__idx mono">02</span>技能</a>
-        <a href="#work"><span class="nav__idx mono">03</span>作品</a>
-        <a href="#contact"><span class="nav__idx mono">04</span>联系</a>
-        <a class="nav__resume" href="./assets/resume.pdf" target="_blank" rel="noopener">简历 ↗</a>
+      <nav class="nav__links" id="navLinks" aria-label="主导航" data-i18n-attr="aria-label:nav.mainLabel">
+        <a href="#about"><span class="nav__idx mono">01</span><span data-i18n="nav.about">关于</span></a>
+        <a href="#skills"><span class="nav__idx mono">02</span><span data-i18n="nav.skills">技能</span></a>
+        <a href="#work"><span class="nav__idx mono">03</span><span data-i18n="nav.work">作品</span></a>
+        <a href="#contact"><span class="nav__idx mono">04</span><span data-i18n="nav.contact">联系</span></a>
+        <a class="nav__resume" href="./assets/resume.pdf" target="_blank" rel="noopener" data-i18n="nav.resume">简历 ↗</a>
+        <button class="nav__lang" id="langToggle" type="button" aria-label="切换语言" data-i18n-attr="aria-label:lang.toggleLabel">
+          <span class="nav__lang-option" data-lang-option="zh">中文</span>
+          <span aria-hidden="true">/</span>
+          <span class="nav__lang-option" data-lang-option="en">EN</span>
+        </button>
       </nav>
-      <button class="nav__toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks">
+      <button class="nav__toggle" id="navToggle" aria-label="打开菜单" data-i18n-attr="aria-label:nav.openMenu" aria-expanded="false" aria-controls="navLinks">
         <span></span><span></span>
       </button>
     </div>
@@ -80,36 +85,36 @@
   <main>
     <section class="hero" id="home">
       <div class="container">
-        <p class="eyebrow mono">刘炫 — 游戏 / 客户端程序员</p>
+        <p class="eyebrow mono" data-i18n="hero.eyebrow">刘炫 — 游戏 / 客户端程序员</p>
         <h1 class="hero__title hero__title--poster display">
           <span class="hero__line hero__line--top">
-            <span class="hero__phrase hero__phrase--lead">把<span class="text-red">想法</span>，</span>
-            <span class="hero__phrase hero__phrase--right">变成可</span>
+            <span class="hero__phrase hero__phrase--lead" data-i18n-html="hero.titleLead">把<span class="text-red">想法</span>，</span>
+            <span class="hero__phrase hero__phrase--right" data-i18n-html="hero.titleRight">变成可</span>
           </span>
-          <span class="hero__line hero__line--bottom">玩的世界</span>
+          <span class="hero__line hero__line--bottom" data-i18n-html="hero.titleBottom">玩的世界</span>
         </h1>
-        <p class="hero__lead">成都东软学院在读 · 专注 Unity、C# 与玩法 / 系统开发，乐于把前沿技术落地进游戏。</p>
+        <p class="hero__lead" data-i18n="hero.lead">成都东软学院在读 · 专注 Unity、C# 与玩法 / 系统开发，乐于把前沿技术落地进游戏。</p>
         <div class="hero__actions">
-          <a class="link-underline" href="#work">查看作品</a>
-          <a class="link-underline" href="./assets/resume.pdf" target="_blank" rel="noopener">下载简历</a>
+          <a class="link-underline" href="#work" data-i18n="hero.viewWork">查看作品</a>
+          <a class="link-underline" href="./assets/resume.pdf" target="_blank" rel="noopener" data-i18n="hero.resume">下载简历</a>
         </div>
       </div>
-      <div class="hero__cue mono" data-reveal aria-hidden="true">向下滚动 <span class="hero__cue-line"></span></div>
+      <div class="hero__cue mono" data-reveal aria-hidden="true"><span data-i18n="hero.cue">向下滚动</span> <span class="hero__cue-line"></span></div>
     </section>
 
     <!-- 关于：I'M A ___ 动画面板 ×3 -->
     <section class="section panels about-showcase" id="about">
       <div class="container">
         <div class="section__head section__head--row about-showcase__head">
-          <p class="eyebrow mono" data-reveal>(01) 关于</p>
-          <h2 class="h2 display" data-split>关于我</h2>
+          <p class="eyebrow mono" data-reveal data-i18n="about.eyebrow">(01) 关于</p>
+          <h2 class="h2 display" data-split data-i18n="about.title">关于我</h2>
         </div>
 
         <article class="panel">
           <div class="panel__text">
             <p class="panel__im mono" data-reveal>I'M A</p>
             <h2 class="panel__role display" data-split>UNITY CLIENT ENGINEER</h2>
-            <p class="panel__sub" data-reveal>负责把想法落地成可玩的 Demo</p>
+            <p class="panel__sub" data-reveal data-i18n="about.unitySub">负责把想法落地成可玩的 Demo</p>
           </div>
           <div class="panel__art" data-reveal aria-hidden="true">
             <svg class="mk" viewBox="0 0 560 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="游戏引擎界面动画">
@@ -165,7 +170,7 @@
           <div class="panel__text">
             <p class="panel__im mono" data-reveal>I'M A</p>
             <h2 class="panel__role display" data-split>AI EXPLORER</h2>
-            <p class="panel__sub" data-reveal>探索 AI 驱动的游戏与工具链可能性</p>
+            <p class="panel__sub" data-reveal data-i18n="about.aiSub">探索 AI 驱动的游戏与工具链可能性</p>
           </div>
           <div class="panel__art" data-reveal aria-hidden="true">
             <svg class="mk" viewBox="0 0 560 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="神经网络动画">
@@ -205,7 +210,7 @@
           <div class="panel__text">
             <p class="panel__im mono" data-reveal>I'M A</p>
             <h2 class="panel__role display" data-split>GAME ENTHUSIAST</h2>
-            <p class="panel__sub" data-reveal>热爱玩法设计与互动体验构建</p>
+            <p class="panel__sub" data-reveal data-i18n="about.gameSub">热爱玩法设计与互动体验构建</p>
           </div>
           <div class="panel__art" data-reveal aria-hidden="true">
             <svg class="mk" viewBox="0 0 560 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="游戏与手柄动画">
@@ -239,10 +244,10 @@
     <section class="section" id="skills">
       <div class="container">
         <div class="section__head section__head--row">
-          <p class="eyebrow mono" data-reveal>(02) 技能</p>
-          <h2 class="h2 display" data-split>能力栈</h2>
+          <p class="eyebrow mono" data-reveal data-i18n="skills.eyebrow">(02) 技能</p>
+          <h2 class="h2 display" data-split data-i18n="skills.title">能力栈</h2>
         </div>
-        <div class="skill-scenes" aria-label="技能栈">
+        <div class="skill-scenes" aria-label="技能栈" data-i18n-attr="aria-label:skills.label">
           <article class="skill-scene" data-reveal>
             <div class="skill-scene__word display" aria-hidden="true">ENGINE</div>
             <div class="skill-scene__body">
@@ -255,7 +260,7 @@
                 <li>XR Interaction Toolkit</li>
                 <li>DOTween</li>
               </ul>
-              <p class="skill-scene__note">负责场景、交互、UI 与运行时系统搭建</p>
+              <p class="skill-scene__note" data-i18n="skills.engineNote">负责场景、交互、UI 与运行时系统搭建</p>
             </div>
           </article>
 
@@ -271,7 +276,7 @@
                 <li>Python</li>
                 <li>Git</li>
               </ul>
-              <p class="skill-scene__note">关注模块拆分、状态管理、工具化与可维护性</p>
+              <p class="skill-scene__note" data-i18n="skills.codeNote">关注模块拆分、状态管理、工具化与可维护性</p>
             </div>
           </article>
 
@@ -286,7 +291,7 @@
                 <li>3D Reconstruction</li>
                 <li>Editor Tools</li>
               </ul>
-              <p class="skill-scene__note">把技术点转成可展示、可运行、可复用的功能</p>
+              <p class="skill-scene__note" data-i18n="skills.techNote">把技术点转成可展示、可运行、可复用的功能</p>
             </div>
           </article>
         </div>
@@ -296,8 +301,8 @@
     <section class="section" id="work">
       <div class="container">
         <div class="section__head section__head--row">
-          <p class="eyebrow mono" data-reveal>(03) 作品</p>
-          <h2 class="h2 display" data-split>精选作品</h2>
+          <p class="eyebrow mono" data-reveal data-i18n="work.eyebrow">(03) 作品</p>
+          <h2 class="h2 display" data-split data-i18n="work.title">精选作品</h2>
         </div>
         <div class="works" id="works"></div>
       </div>
@@ -305,9 +310,9 @@
 
     <section class="section section--invert" id="contact">
       <div class="container">
-        <p class="eyebrow mono" data-reveal>(04) 联系</p>
+        <p class="eyebrow mono" data-reveal data-i18n="contact.eyebrow">(04) 联系</p>
         <a class="contact__mail display" href="mailto:k463882702022@163.com" data-split>k463882702022@163.com</a>
-        <p class="contact__note" data-reveal>正在寻找游戏 / 客户端程序方向的实习或全职机会。</p>
+        <p class="contact__note" data-reveal data-i18n="contact.note">正在寻找游戏 / 客户端程序方向的实习或全职机会。</p>
         <div class="contact__links" data-reveal>
           <a class="link-underline link-underline--light" href="https://github.com/Liuxuan134679" target="_blank" rel="noopener">GitHub</a>
           <a class="link-underline link-underline--light" href="https://liuxuan134679.itch.io/" target="_blank" rel="noopener">itch.io</a>
@@ -318,11 +323,12 @@
 
   <footer class="footer">
     <div class="container footer__inner">
-      <span class="mono">© <span id="year"></span> 刘炫</span>
-      <a class="mono link-underline" href="#home">回到顶部 ↑</a>
+      <span class="mono">© <span id="year"></span> <span data-i18n="footer.name">刘炫</span></span>
+      <a class="mono link-underline" href="#home" data-i18n="footer.top">回到顶部 ↑</a>
     </div>
   </footer>
 
+  <script src="./i18n.js"></script>
   <script src="./projects.js"></script>
   <script src="./main.js"></script>
 </body>
