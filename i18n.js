@@ -15,6 +15,9 @@ var SITE_I18N = {
     lang: {
       toggleLabel: "切换语言",
     },
+    resume: {
+      href: "./assets/over.pdf",
+    },
     nav: {
       homeLabel: "返回首页",
       mainLabel: "主导航",
@@ -79,6 +82,9 @@ var SITE_I18N = {
     skip: "Skip to main content",
     lang: {
       toggleLabel: "Switch language",
+    },
+    resume: {
+      href: "./assets/over-en.pdf",
     },
     nav: {
       homeLabel: "Back to home",
