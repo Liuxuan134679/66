@@ -24,6 +24,7 @@ var PROJECTS = {
       desc: "沉浸式 VR 游乐园体验，围绕虚拟乐园空间组织探索、游玩与互动，强调 VR 中的空间临场感。3 人团队，主要负责辅助程序，参与交互与功能实现。",
       links: [
         { label: "GitHub ↗", url: "https://github.com/Liuxuan134679/game", primary: true },
+        { label: "Bilibili", url: "https://www.bilibili.com/video/BV1xBoPBAEih/" },
       ],
     },
     {
@@ -57,6 +58,7 @@ var PROJECTS = {
       desc: "An immersive VR amusement park experience built around virtual space exploration, attractions, and interaction. In a three-person team, I mainly supported programming and implemented interaction features.",
       links: [
         { label: "GitHub ↗", url: "https://github.com/Liuxuan134679/game", primary: true },
+        { label: "Demo Video ↗", url: "https://www.bilibili.com/video/BV1xBoPBAEih/" },
       ],
     },
     {
