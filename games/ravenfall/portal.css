@@ -1,0 +1,93 @@
+/* Original full-width ticker and centre anchor. The still is also the WebGL fallback. */
+.ring-anchor{--crown-scale:1.5;position:absolute;left:50%;top:50%;width:min(36vw,62svh,720px);aspect-ratio:1;transform:translate(-50%,-50%)}
+#crown-poster{transform:scale(var(--crown-scale))}
+#crown-poster,#iron{display:block;width:100%;height:100%;object-fit:contain}
+#iron{transform:rotate(-8deg) scale(.915)}
+html,body{overflow-x:clip}
+#stage,#shade{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#stage{z-index:24}
+#shade{z-index:22;background:var(--paper);opacity:0}
+#cast{pointer-events:none;position:fixed;z-index:21;transform:translate(-50%,-50%);aspect-ratio:10.5;background:radial-gradient(closest-side,#443b2336,transparent);filter:blur(6px)}
+#touch,#dock{z-index:26;position:fixed;left:0;top:0;aspect-ratio:1;touch-action:manipulation;cursor:pointer;border-radius:50%;transform:translate(-50%,-50%)}
+#touch{width:var(--size);background:transparent}
+#touch::before,#touch::after{
+  content:"";position:absolute;pointer-events:none;left:calc(50% + var(--mx,0px));top:calc(50% + var(--my,0px));
+  translate:-50% -50%;box-sizing:border-box;border-radius:50%;opacity:0;transition:opacity .16s;
+}
+#touch::before{
+  width:70px;height:70px;border:2px solid #000;
+  background:radial-gradient(circle,#000 2px,transparent 2.6px);
+}
+#touch::after{width:156px;height:156px;border:2px solid #000}
+#touch[data-aim]{cursor:none}
+#touch[data-aim]::before{opacity:1}
+#touch[data-aim]::after{animation:crown-pulse 2.5s linear infinite}
+@keyframes crown-pulse{
+  0%{transform:scale(0);opacity:.44;animation-timing-function:cubic-bezier(.12,.68,.25,1)}
+  44%{transform:scale(1);opacity:.21}
+  60%,100%{transform:scale(1);opacity:0}
+}
+#dock{display:grid;place-content:center;justify-items:center;gap:2px;font:500 11px var(--sans);letter-spacing:.14em;width:66px;box-shadow:0 2px 13px #100d0826;background:#1c1c1c;color:#f0ebdd;border:1px solid #d3ba8055}
+#lab .lab-art{aspect-ratio:1}
+#lab .lab-art:before{opacity:0}
+#lab .lab-art:after{content:"";position:absolute;inset:-22%;background:radial-gradient(closest-side,#e4ddce52,#c4bbbd26 59%,transparent);pointer-events:none}
+#main #lab{color:var(--sky-lab-ink,#efeee8)}
+#lab h2{font-family:'Noto Serif SC','Songti SC',SimSun,serif}
+#lab .chapter-label{color:inherit}
+.hero .form-hint{display:none}
+
+#flight,#passage{position:fixed;inset:0;z-index:32}
+#passage{pointer-events:none;touch-action:none}
+html[data-film] .mast{visibility:hidden}
+@media(min-width:1024px) and (hover:hover) and (pointer:fine){
+  #lab,#contact{scroll-margin-top:calc(-1 * var(--nav-h))}
+  #lab .lab-copy .lab-corner-note{bottom:max(78px,8.5svh)}
+}
+#passage svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+#passage button,#flight-notice{position:absolute;display:flex;align-items:center;white-space:nowrap;font:600 12px var(--sans);color:var(--ink);background:#f5f3edf0;border:1px solid #28221320;border-radius:40px;gap:9px}
+#passage button{top:max(24px,env(safe-area-inset-top));height:40px;padding:0 14px;pointer-events:auto;transition:opacity .3s}
+#return-site{left:2.8vw}
+#passage button:hover{background:#f9f7f1}
+#passage:not(:focus-within):not(:hover) button{opacity:.78}
+#passage :focus-visible,#touch:focus-visible,#dock:focus-visible{outline:2px solid #997034;outline-offset:3px}
+#flight-notice{position:fixed;top:76svh;left:50%;transform:translateX(-50%);z-index:34;padding:6px 10px 6px 16px;max-width:94vw;white-space:normal;line-height:1.6}
+#flight-notice button{font-size:21px;min-width:32px;height:32px}
+:is(#flight,#passage,#dock,#touch,#crown-poster,#flight-notice)[hidden]{display:none!important}
+html[data-film],html:has(#project-dialog[open]){overflow:hidden;overscroll-behavior:none}
+html[data-film] :is(main,header,footer){pointer-events:none;touch-action:none}
+html[data-film] :is(.ref-pointer,[data-text-wake]),html:has(dialog[open]) :is(#stage,#touch,#cast,#dock){visibility:hidden}
+html[data-film] #flight-notice{display:none}
+@media(max-width:820px){
+  #dock{width:54px}
+  #lab .lab-art{height:min(40svh,79vw);width:min(40svh,79vw);margin:0 auto}
+  #lab .lab-layout{min-height:100svh}
+  #lab .lab-copy{position:relative}
+  #lab .lab-copy h2{margin-top:20px}
+  #passage button{top:max(16px,env(safe-area-inset-top));height:38px}
+  #return-site{left:4vw}
+}
+@media(max-width:639px){.ring-anchor{width:clamp(160px,min(65vw,35svh),340px)}}
+@media(max-height:520px){#passage button{top:9px}}
+@media(prefers-reduced-motion:reduce){.hero-type-track{animation:none}}
+
+/* The crown sits below the work photos only while the horizontal rail is on screen. */
+html[data-crown-rail] #main {isolation:auto}
+html[data-crown-rail] #main::before {visibility:hidden}
+html[data-crown-rail] #main #portfolio-scroll-sky {
+  display:block;position:fixed;inset:0;z-index:0;pointer-events:none;
+  --sky-edge:clamp(24px,2.8vw,56px);
+  background:linear-gradient(var(--sky-top,var(--paper)),var(--sky-bottom,var(--paper)));
+}
+html[data-crown-rail]:not([data-film]) #stage {z-index:1}
+html[data-crown-rail]:not([data-film]) #cast {z-index:0}
+html[data-crown-rail] #work.works-enhanced {z-index:2;background:transparent}
+html[data-crown-rail] #work .works-pin {background:transparent}
+html[data-journey] #portfolio-scroll-sky::before {
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse 41% 57% at 50% 51%,#b99d833b 0%,#aab0d816 52%,transparent 90%);
+  opacity:var(--halo,0);
+}
+html[data-journey] #lab {height:190svh;overflow:visible}
+html[data-journey] #lab .lab-layout {position:sticky;top:0}
+html[data-journey] #lab .lab-art::after {display:none}
+html[data-journey] #lab .lab-link:hover {color:#d6ab6c}

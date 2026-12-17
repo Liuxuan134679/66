@@ -1,0 +1,50 @@
+/* Visual arrangement only. The existing exhibit image, dialog and handlers stay untouched. */
+.lab-corner-note {display:none}
+@media(min-width:1024px) and (hover:hover) and (pointer:fine) {
+  #lab {border-block-width:0}
+  #lab .lab-layout {
+    --lab-frame:min(45vw,67svh,720px);
+    --lab-side:min(28vw,23rem,calc((100% - var(--lab-frame)) / 2 - 20px));
+    --lab-safe-top:max(calc(var(--nav-h) + 22px),9.6svh);
+    display:block;position:relative;isolation:isolate;
+    min-block-size:100svh;block-size:100svh;padding:0;
+  }
+  #lab .lab-copy {display:contents;position:static}
+  #lab .lab-copy>*,#lab .lab-art {position:absolute;z-index:1}
+  #lab .lab-copy .chapter-label {
+    top:var(--lab-safe-top);left:0;display:flex;align-items:center;
+    min-height:24px
+  }
+  #lab .lab-copy h2 {
+    top:max(calc(var(--lab-safe-top) + 62px),21.8svh);left:0;
+    inline-size:var(--lab-side);max-inline-size:none;margin:0;
+    font:600 clamp(34px,3.36vw,67px)/1.17 "Noto Serif SC","Songti SC","SimSun",Georgia,serif;
+    letter-spacing:-.065em;text-wrap:balance;
+  }
+  #lab .lab-copy>p:not(.chapter-label) {
+    bottom:15.7svh;right:0;inline-size:var(--lab-side);max-inline-size:none;
+    margin:0;text-align:right;color:inherit;
+    font:400 clamp(20px,2.14vw,43px)/1.28 "Noto Serif SC","Songti SC","SimSun",Georgia,serif;
+    letter-spacing:-.042em;text-wrap:balance;
+  }
+  #lab .lab-copy .lab-link {
+    top:calc(var(--lab-safe-top) - 7px);right:0;
+    gap:10px;padding:.4em 0;min-height:35px;margin:0;
+    font:600 12px/1.2 var(--sans);letter-spacing:.025em;
+  }
+  #lab .lab-copy .lab-corner-note {
+    display:block;bottom:clamp(32px,5.4svh,70px);left:0;
+    font:600 11px/1.35 var(--sans);letter-spacing:.08em;color:inherit;opacity:.77;
+  }
+  #lab .lab-art {
+    top:50%;left:50%;translate:-50% -50%;
+    width:var(--lab-frame);aspect-ratio:1;margin:0;z-index:0;pointer-events:none;
+  }
+  #lab .lab-art::before {width:84%;border-color:currentColor;opacity:.10}
+  #lab .lab-art img {width:100%;height:100%;max-width:none;object-fit:contain}
+  @media(max-height:590px) {
+    #lab .lab-layout {--lab-safe-top:max(calc(var(--nav-h) + 15px),9.6svh)}
+    #lab .lab-copy h2 {font-size:clamp(28px,3.1vw,48px)}
+    #lab .lab-copy>p:not(.chapter-label) {font-size:clamp(17px,2vw,29px)}
+  }
+}

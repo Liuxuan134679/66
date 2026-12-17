@@ -1,0 +1,33 @@
+/* Shared Wake backdrop. These overrides are paint-only, never scroll/layout rules. */
+#portfolio-scroll-sky {display:none}
+@media (min-width:1024px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  /* Wake pre-roll: never expose the opaque dark fallback during a skipped frame. */
+  html:not(.dark):not([data-motion="off"])[data-scroll-sky-ready]:not([data-scroll-sky]) #lab {
+    background:transparent;color:var(--ink);--muted:#64645e;
+  }
+  html:not(.dark)[data-scroll-sky] #portfolio-scroll-sky {
+    position:fixed;display:block;z-index:-2;inset:0;pointer-events:none;
+    --sky-edge:clamp(24px,2.8vw,56px);
+    background:linear-gradient(180deg,var(--sky-top,var(--paper)),var(--sky-bottom,var(--paper)));
+  }
+  #portfolio-scroll-sky::after {
+    content:"";position:absolute;inset:0 var(--sky-edge);pointer-events:none;
+    background:repeating-linear-gradient(90deg,var(--sky-grid,var(--grid)) 0 1px,transparent 1px calc(100% / 12));
+    border-right:1px solid var(--sky-grid,var(--grid));
+  }
+  html:not(.dark)[data-scroll-sky] main::before {visibility:hidden}
+  html:not(.dark)[data-scroll-sky] :is(#work,#lab,#contact,#work .works-pin) {
+    background:transparent;border-color:transparent;
+  }
+  html:not(.dark)[data-scroll-sky] #contact .contact-desktop::before,
+  html:not(.dark)[data-scroll-sky] #contact .contact-desktop::after {display:none}
+  html:not(.dark)[data-scroll-sky] #work .works-pin {
+    color:var(--sky-work-ink,var(--ink));--muted:var(--sky-work-muted,#64645e);
+  }
+  html:not(.dark)[data-scroll-sky] #lab {
+    color:var(--sky-lab-ink,var(--ink));--muted:var(--sky-lab-muted,#64645e);
+  }
+  html:not(.dark)[data-scroll-sky] #contact .contact-desktop {
+    color:var(--sky-contact-ink,var(--ink));--muted:var(--sky-contact-muted,#64645e);
+  }
+}

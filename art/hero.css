@@ -1,0 +1,187 @@
+.hero #hero-heading {
+  position: absolute;
+  inset: 50% calc(0px - var(--margin)) auto;
+  display: block;
+  width: auto;
+  transform: translateY(-50%);
+  font: 600 clamp(104px, min(19vw, 36svh), 430px)/.96 var(--sans);
+  letter-spacing: -.06em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.hero-type-line em { font-size: 1.11em; letter-spacing: -.065em; padding-right: .035em }
+
+.hero-type-window {
+  display: block;
+  overflow: clip;
+  padding-block: .12em;
+}
+
+.hero-type-track {
+  display: flex;
+  align-items: baseline;
+  width: max-content;
+  animation: hero-title-travel 23s linear infinite;
+}
+
+/* Each half has the same advance, including the space between repetitions. */
+.hero-type-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-evenly;
+  flex: none;
+  min-width: 100vw;
+  gap: .17em;
+  padding-inline-end: .27em;
+}
+
+.hero-type-line .hero-amp {
+  display: inline-block;
+  font: italic 400 .65em/1 var(--serif);
+  letter-spacing: -.055em;
+}
+
+@keyframes hero-title-travel {
+  from { transform: translateX(0) }
+  to { transform: translateX(-50%) }
+}
+
+[data-opening="pending"] .hero-type-track,
+[data-opening="pending"] .scroll-mouse::before,
+.hero:has(.type-motion-control input:checked) .hero-type-track,
+.hero:has(.type-motion-control input:checked) .scroll-mouse::before {
+  animation-play-state: paused;
+}
+
+.hero .form-hint {
+  position: absolute;
+  right: 0;
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  white-space: nowrap;
+  font-size: 11px;
+}
+
+.hero-foot {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-content: end;
+  align-items: end;
+  min-height: clamp(80px, 11svh, 132px);
+  padding-bottom: max(16px, 3.45svh, env(safe-area-inset-bottom));
+  font: 600 clamp(12px, .78vw, 16px)/1.5 var(--sans);
+}
+
+.hero-foot > * { grid-row: 1 }
+.hero-foot > :is(a, .type-motion-control) { z-index: 12 }
+.hero-identity { grid-column: 1 }
+.hero-identity span { display: inline-block }
+.hero-disciplines { grid-column: 2; color: var(--muted); font-weight: 500 }
+.hero-identity, .hero-disciplines { padding-block-end: calc((44px - 1.5em) / 2) }
+
+.hero-foot a {
+  grid-column: 4;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+}
+.hero-foot a:hover { text-decoration: underline; text-underline-offset: .32em }
+.hero-explore { justify-self: start; gap: .85em }
+.hero-work { justify-self: end; justify-content: end; gap: .35em }
+.scroll-mouse {
+  display: grid;
+  justify-items: center;
+  width: .9em;
+  height: 1.45em;
+  padding-top: .25em;
+  border: 1px solid var(--muted);
+  border-radius: 1em;
+}
+.scroll-mouse::before {
+  content: "";
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-mouse::before { animation: hero-scroll-dot 1.6s ease-out infinite }
+}
+
+@keyframes hero-scroll-dot {
+  0%, 76%, 100% { opacity: 0 }
+  14%, 40% { opacity: 1 }
+  0%, 14% { transform: translateY(0) }
+  76%, 100% { transform: translateY(.56em) }
+}
+
+.type-motion-control {
+  grid-column: 1 / -1;
+  justify-self: center;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+}
+
+.type-motion-control input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.type-motion-icon {
+  width: 10px;
+  height: 12px;
+  border-inline: 2px solid var(--ink);
+}
+
+.type-motion-control input:checked + .type-motion-icon {
+  width: 0;
+  height: 0;
+  border: solid transparent;
+  border-width: 6px 0 6px 10px;
+  border-left-color: var(--ink);
+}
+
+.type-motion-control:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: -4px;
+}
+
+@media (max-width: 639px) {
+  .hero #hero-heading { font-size: clamp(88px, 28vw, 170px) }
+  .hero .form-hint { bottom: 14px; white-space: normal; gap: 5px }
+  .hero-foot {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 6px;
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+  }
+  .hero-identity, .hero-disciplines { padding-block-end: 0 }
+  .hero-identity { padding-inline-end: 8px }
+  .hero-disciplines { font-size: 11px }
+  .hero-foot a, .type-motion-control { grid-row: 2 }
+  .hero-foot .hero-explore { grid-column: 1 }
+  .hero-foot .hero-work { grid-column: 2 }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .type-motion-control, .hero-type-line + .hero-type-line { display: none }
+  .hero-type-track { width: 100%; animation: none }
+  .hero-type-line { width: 100%; min-width: 0; justify-content: space-between; padding-inline: var(--margin) }
+  .hero #hero-heading { font-size: min(10.5vw, 26svh) }
+  @media (max-width: 639px) {
+    .hero #hero-heading { top: 23%; font-size: 12vw }
+  }
+}

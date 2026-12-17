@@ -1,0 +1,136 @@
+/* Desktop navigation and the About / Skills motion from the supplied project. */
+@media (min-width:1024px) and (hover:hover) and (pointer:fine) {
+  .mast { --margin:2.8vw; --nav-h:48px }
+  .mast-primary {gap:18px}
+  .mast-inner a:not(.wordmark)[aria-current="location"]:not(:hover):not(:focus-visible)::after {transform:scaleX(0)}
+  .ref-sound:not([hidden]) {grid-column:4;grid-row:1;justify-self:start;margin-inline-start:-10px;display:inline-flex;align-items:center;gap:7px}
+  .ref-sound svg {width:16px;height:10px;fill:none;stroke:currentColor;stroke-width:1.2}
+  .ref-sound:not([aria-pressed="true"]) .ref-sound-wave,.ref-sound[aria-pressed="true"] .ref-sound-flat {display:none}
+  .ref-sound[aria-pressed="true"] .ref-sound-wave {animation:ref-sound-drift 1.6s ease-in-out infinite alternate}
+  @keyframes ref-sound-drift {to{transform:scaleY(-.65);transform-origin:center}}
+  .ref-pointer:not([hidden]) {
+    position:fixed;z-index:31;inset:0 auto auto 0;width:0;height:0;pointer-events:none;
+  }
+  .ref-pointer::before {
+    content:"";position:absolute;width:38px;height:38px;translate:-50% -50%;
+    background:radial-gradient(circle,rgba(116,185,255,.42) 0%,rgba(87,167,248,.19) 32%, transparent 70%);
+  }
+  body:has(dialog[open]) .ref-pointer {display:none}
+  @media(prefers-reduced-motion:no-preference) {
+    html:has(.hero-explore:focus,.mast a[href="#about"]:focus,.mast .wordmark:focus){scroll-behavior:smooth}
+  }
+
+  #main > .hero {overflow:visible}
+  .hero .form-hint {display:none}
+  .hero-foot {
+    margin-inline:calc(2.8vw - var(--margin));
+    font-size:12px;
+    --foot-lift:calc(max(32px,4.7svh) - max(16px,3.45svh,env(safe-area-inset-bottom)));
+  }
+  .hero-foot > :not(.type-motion-control) {
+    translate:0 calc(var(--ref-foot-offset,0px) - var(--foot-lift));
+  }
+  .hero-foot > p {z-index:1}
+
+  @media(prefers-reduced-motion:no-preference) {
+    /* Keep the fixed switch attached to the viewport during the opening fade. */
+    [data-opening="playing"] .hero-foot {animation-name:ref-foot-open}
+    @keyframes ref-foot-open {from{opacity:0}to{opacity:1}}
+    .hero-foot .type-motion-control {
+      position:fixed;left:50%;bottom:max(18px,2.3svh);transform:translateX(-50%);
+      grid-template-columns:1fr 1fr;gap:0;padding:3px;
+      width:184px;height:44px;border-radius:100px;background:var(--paper);
+      border:1px solid var(--line);box-shadow:0 3px 12px rgba(30,28,23,.12);
+      font:500 12px/1 var(--sans);isolation:isolate;outline-offset:1px;
+    }
+    .type-motion-control:not(:has(input:focus-visible)) {visibility:var(--ref-control-visible,visible)}
+    .type-motion-control input {z-index:3}
+    .type-motion-control .type-motion-icon,
+    .type-motion-control input:checked + .type-motion-icon {
+      position:absolute;z-index:-1;inset:3px auto 3px 3px;height:auto;
+      width:calc(50% - 3px);border:0;border-radius:100px;
+      background:var(--ink);pointer-events:none;transition:transform .38s cubic-bezier(.19,1,.22,1);
+    }
+    .type-motion-control input:checked + .type-motion-icon {transform:translateX(100%)}
+    .type-motion-control::before,.type-motion-control::after {pointer-events:none}
+    .type-motion-control::before {content:'动效';color:var(--paper)}
+    .type-motion-control::after {content:'静止';color:var(--ink)}
+    .type-motion-control:has(input:checked)::before {color:var(--ink)}
+    .type-motion-control:has(input:checked)::after {color:var(--paper)}
+  }
+
+  :is(#about,#skills) {
+    --margin:2.8vw;
+    position:relative;
+    isolation:isolate;
+    background:var(--paper);
+  }
+  :is(#about,#skills)::before {
+    content:"";position:absolute;inset:0 var(--margin);z-index:-1;pointer-events:none;
+    background:linear-gradient(to right,var(--grid) 1px,transparent 1px) left top / calc(100% / 12) 100% repeat-x;
+    border-right:1px solid var(--grid);
+  }
+
+  #about .reading-layout {padding-block:clamp(94px,20svh,240px) clamp(64px,10svh,148px)}
+  #about {scroll-margin-top:calc(0px - var(--nav-h));min-height:89.8svh}
+  #about .about-copy,#skills .skills-content {width:66.6667%}
+  #about .about-copy {animation:none}
+  #about .about-statement {margin-top:clamp(43px,6.2svh,82px)}
+  #about .about-statement > :not(.about-ai) {max-width:85%}
+  #about .about-body {margin-top:clamp(46px,7.7svh,112px);column-gap:clamp(30px,3vw,60px)}
+  #about .about-body p {color:var(--ink)}
+  #skills {min-height:98svh}
+  #skills .reading-layout {padding-block:clamp(85px,11svh,160px) clamp(48px,5.5svh,105px)}
+  #skills .skill-list {animation:none;border-top:1px solid var(--line);margin-top:clamp(46px,5.8svh,78px)}
+  #skills .skill-list li {
+    position:relative;align-items:center;align-content:stretch;
+    min-height:clamp(82px,12.6svh,200px);
+    grid-template-columns:clamp(34px,2.9vw,50px) minmax(0,1fr) minmax(0,.49fr);
+    gap:0;padding:10px 0;
+  }
+  #skills .skill-list h3 {font-size:clamp(44px,4.85vw,104px);line-height:1.06;letter-spacing:-.055em}
+  #skills .skill-list p {justify-self:end;align-self:end;margin-bottom:.85em;max-width:22em;font-size:clamp(12px,1vw,16px);line-height:1.42;text-align:right;text-wrap:balance}
+  #skills .skill-index {opacity:.48;color:var(--ink);align-self:end;margin-bottom:.8em}
+  #skills .skill-list li {border-bottom-color:color-mix(in srgb,var(--ink) 10%,transparent)}
+  #skills .skill-list {border-top-color:color-mix(in srgb,var(--ink) 10%,transparent)}
+  #skills .skill-list p,#skills .skill-list p>span {opacity:1;color:var(--ink)}
+  #skills .skill-list p {font-weight:500}
+  #skills .skill-list h3 {color:var(--ink)}
+  #about [data-text-reveal],#skills [data-text-reveal] {animation:none;filter:none;opacity:1}
+
+  @media (prefers-reduced-motion:no-preference) {
+    :is(#about,#skills)[data-ref-live] {
+      --ref-ease:cubic-bezier(.19,1,.22,1);
+    }
+    :is(#about,#skills)[data-ref-live] .chapter-label {
+      opacity:0;transform:translate3d(0,24px,0);
+      transition:opacity 1.1s var(--ref-ease), transform 1.3s var(--ref-ease);
+    }
+    :is(#about,#skills)[data-ref-live] .chapter-label.ref-on {opacity:1;transform:none}
+    #about[data-ref-live] :is(#about-heading > span,.about-body > p),
+    #skills[data-ref-live] .skill-list :is(h3,p) {
+      filter:blur(14px);transform:translate3d(0,12px,0);opacity:0;
+      transition:opacity 1.2s var(--ref-ease), filter 1.4s var(--ref-ease), transform 1.6s var(--ref-ease);
+      transition-delay:var(--ref-delay,0ms);
+    }
+    #about[data-ref-live] :is(#about-heading > .ref-on,.about-body > .ref-on) {
+      opacity:1;filter:none;transform:none;
+    }
+    #skills[data-ref-live] .skill-list li.ref-on :is(h3,p) {filter:none;transform:none}
+    #skills[data-ref-live] .skill-list li.ref-on h3 {
+      opacity:.32;
+      transition:opacity .38s ease-out,filter 1.4s var(--ref-ease), transform 1.6s var(--ref-ease);
+      transition-delay:0s,40ms,40ms;
+    }
+    #skills[data-ref-live] .skill-list li.ref-on.ref-focus h3 {opacity:1}
+    #skills[data-ref-live] .skill-list li.ref-on.ref-focus p {
+      opacity:.8;
+      transition:opacity .40s var(--ref-ease) 120ms,filter 1.4s var(--ref-ease) 120ms,transform 1.6s var(--ref-ease) 120ms;
+    }
+    #skills[data-ref-live] .skill-list li:not(.ref-focus) p {transition-property:filter,transform}
+  }
+
+  @media(prefers-reduced-motion:reduce) {
+    .ref-sound[aria-pressed="true"] .ref-sound-wave {animation:none}
+  }
+}

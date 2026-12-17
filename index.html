@@ -1,335 +1,281 @@
-﻿<!DOCTYPE html>
-<html lang="zh-CN">
+<!doctype html>
+<html lang="zh-CN" data-type="service" data-buttons="arrow" data-radius="sharp" data-motion="live">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>刘炫 — 游戏 / 客户端程序员</title>
-  <meta name="description" content="游戏 / 客户端程序员，专注 Unity、C# 与玩法系统开发。极简个人作品集。" />
-  <meta name="author" content="刘炫" />
-  <meta name="theme-color" content="#ffffff" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="刘炫 — 游戏 / 客户端程序员" />
-  <meta property="og:description" content="游戏 / 客户端程序员，专注 Unity、C# 与玩法系统开发。" />
-  <meta property="og:image" content="./assets/img/og-image.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="刘炫 — 游戏 / 客户端程序员 · 作品集" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-  <link rel="stylesheet" href="./styles.css" />
-  <script>document.documentElement.classList.add("js");</script>
-  <noscript><style>#preloader{display:none!important}.js [data-reveal],.js [data-split]{opacity:1!important;transform:none!important}</style></noscript>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#efeee8">
+  <meta name="page-type" content="service">
+  <meta name="site-kind" content="other">
+  <title>LXLXLX — 工程与交互设计</title>
+  <meta name="description" content="LXLXLX 的个人作品集，关于客户端开发、仿真、网页与交互设计。">
+  <meta property="og:title" content="LXLXLX — 工程与交互设计">
+  <meta property="og:description" content="了解我的工作，浏览视觉实验，跟随王冠上的引路鸦，穿越雾海，救回失散的同伴。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="projects/sunken-trace/cover-3x2.webp">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/motion/motion.css">
+  <link rel="stylesheet" href="assets/moments/pinned-chapters/moment.css">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="art/hero.css">
+  <link rel="stylesheet" href="art/desktop-motion.css">
+  <link rel="stylesheet" href="art/works-rail.css">
+  <link rel="stylesheet" href="art/contact.css">
+  <link rel="stylesheet" href="art/scroll-sky.css">
+  <link rel="stylesheet" href="art/lab-layout.css">
+  <link rel="stylesheet" href="art/text-wake.css">
+  <link rel="stylesheet" href="games/ravenfall/portal.css">
+  <script src="assets/load-motion.js" defer></script>
+  <script src="site.js" defer></script>
+  <script src="art/desktop-motion.js" defer></script>
+  <script src="art/works-rail.js" defer></script>
+  <script src="art/contact.js" defer></script>
+  <script src="art/scroll-sky.js" defer></script>
+  <script src="art/text-wake.js" defer></script>
+  <script src="games/ravenfall/three.min.js" defer></script>
+  <script src="games/ravenfall/finale.js" defer></script>
+  <script src="games/ravenfall/flight.js" defer></script>
+  <script src="games/ravenfall/world.js" defer></script>
+  <script src="games/ravenfall/birds.js" defer></script>
+  <script src="games/ravenfall/audio.js" defer></script>
+  <script src="games/ravenfall/render.js" defer></script>
+  <script src="games/ravenfall/opening.js" defer></script>
+  <script src="games/ravenfall/coach.js" defer></script>
+  <script src="games/ravenfall/coronet.js" defer></script>
+  <script src="games/ravenfall/game.js" defer></script>
+  <script src="art/journey.js" defer></script>
+  <script src="games/ravenfall/portal.js" defer></script>
 </head>
-
 <body>
-  <a class="skip-link" href="#home" data-i18n="skip">跳到主内容</a>
-  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
-  <svg class="redline-layer" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-    <path class="redline redline--strong" d="M4.4 4.5 V24.5 C4.4 27.5 5.3 29.2 6.8 31 V72.5 C6.8 75 5.7 76.5 4.1 78 L7.1 81.5 C9.2 84 10.2 87.2 10.2 96" />
-    <path class="redline redline--soft" d="M6.8 16 V72.5 C6.8 75 5.7 76.5 4.1 78" />
-    <path class="redline redline--soft" d="M3 43 V73.3 C3 76.1 3.9 77.6 5.2 79.2" />
-    <path class="redline redline--strong" d="M92.7 21.5 V44.2 C92.7 46.3 93.2 48 94.1 49.4 V54.5 C94.1 57.1 93.1 58.9 91.4 60.8 L90.1 62.2 C88.8 63.7 88.2 65.5 88.2 67.9 V93.4" />
-    <path class="redline redline--soft" d="M90.1 31.5 V80" />
-    <path class="redline redline--soft" d="M95 43.8 V55.1" />
-    <g class="redline-dots">
-      <circle cx="8.7" cy="58.4" r=".11" />
-      <circle cx="8.7" cy="59.5" r=".11" />
-      <circle cx="8.7" cy="60.6" r=".11" />
-      <circle cx="8.7" cy="61.7" r=".11" />
-      <circle cx="8.7" cy="62.8" r=".11" />
-      <circle cx="94.5" cy="27.1" r=".11" />
-      <circle cx="94.5" cy="28.2" r=".11" />
-      <circle cx="94.5" cy="29.3" r=".11" />
-      <circle cx="94.5" cy="30.4" r=".11" />
-      <circle cx="94.5" cy="31.5" r=".11" />
-      <circle cx="90.1" cy="79.8" r=".11" />
-      <circle cx="90.1" cy="80.9" r=".11" />
-      <circle cx="90.1" cy="82" r=".11" />
-      <circle cx="90.1" cy="83.1" r=".11" />
-      <circle cx="90.1" cy="84.2" r=".11" />
-    </g>
-  </svg>
-
-  <div id="preloader" aria-hidden="true">
-    <div class="preloader__inner">
-      <span class="preloader__word mono">LOADING</span>
-      <span class="preloader__num mono"><span id="loadNum">0</span><span class="preloader__pct">%</span></span>
+  <div id="entry-screen" hidden>
+    <span class="entry-status" role="status">作品集加载中</span>
+    <span class="entry-panel entry-panel--left" aria-hidden="true"></span>
+    <span class="entry-panel entry-panel--middle" aria-hidden="true"></span>
+    <span class="entry-panel entry-panel--right" aria-hidden="true"></span>
+    <div class="entry-type" aria-hidden="true">
+      <span class="entry-label">Portfolio</span>
+      <span class="entry-name"><span>LXLXLX</span> <span>Studio</span></span>
     </div>
-    <div class="preloader__bar"><span id="loadBar"></span></div>
   </div>
-
-  <header class="nav" id="nav">
-    <div class="container nav__inner">
-      <a class="nav__brand" href="#home" aria-label="返回首页" data-i18n-attr="aria-label:nav.homeLabel">
-        <span class="nav__name"><span data-i18n="nav.name">刘炫</span><span class="nav__dot">.</span></span>
-        <span class="nav__role" data-i18n="nav.role">游戏 / 客户端程序员</span>
-      </a>
-      <nav class="nav__links" id="navLinks" aria-label="主导航" data-i18n-attr="aria-label:nav.mainLabel">
-        <a href="#about"><span class="nav__idx mono">01</span><span data-i18n="nav.about">关于</span></a>
-        <a href="#skills"><span class="nav__idx mono">02</span><span data-i18n="nav.skills">技能</span></a>
-        <a href="#work"><span class="nav__idx mono">03</span><span data-i18n="nav.work">作品</span></a>
-        <a href="#contact"><span class="nav__idx mono">04</span><span data-i18n="nav.contact">联系</span></a>
-        <a class="nav__resume" href="./assets/over.pdf" target="_blank" rel="noopener" data-i18n="nav.resume" data-i18n-attr="href:resume.href">简历 ↗</a>
-        <button class="nav__lang" id="langToggle" type="button" aria-label="切换语言" data-i18n-attr="aria-label:lang.toggleLabel">
-          <span class="nav__lang-option" data-lang-option="zh">中文</span>
-          <span aria-hidden="true">/</span>
-          <span class="nav__lang-option" data-lang-option="en">EN</span>
-        </button>
-      </nav>
-      <button class="nav__toggle" id="navToggle" aria-label="打开菜单" data-i18n-attr="aria-label:nav.openMenu" aria-expanded="false" aria-controls="navLinks">
-        <span></span><span></span>
-      </button>
-    </div>
+  <script src="assets/opening.js"></script>
+  <header class="mast nav" lang="en">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <nav class="mast-inner wrap" aria-label="Main navigation">
+      <a class="wordmark" href="#top" aria-label="LXLXLX home">LXLXLX<span>.</span></a>
+      <div class="mast-primary">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+      </div>
+      <button type="button" class="ref-sound" hidden aria-pressed="false" aria-label="Interface sound"><svg aria-hidden="true" viewBox="0 0 18 10"><path class="ref-sound-wave" d="M1 6 C4 6 5 2 8 2 S12 8 15 6 L17 5"/><path class="ref-sound-flat" d="M1 5H17"/></svg><span class="ref-sound-text">Sound off</span></button>
+      <a class="mast-contact" href="#contact">Contact</a>
+    </nav>
   </header>
-
-  <main>
-    <section class="hero" id="home">
-      <div class="container">
-        <p class="eyebrow mono" data-i18n="hero.eyebrow">刘炫 — 游戏 / 客户端程序员</p>
-        <h1 class="hero__title hero__title--poster display">
-          <span class="hero__line hero__line--top">
-            <span class="hero__phrase hero__phrase--lead" data-i18n-html="hero.titleLead">把<span class="text-red">想法</span>，</span>
-            <span class="hero__phrase hero__phrase--right" data-i18n-html="hero.titleRight">变成可</span>
-          </span>
-          <span class="hero__line hero__line--bottom" data-i18n-html="hero.titleBottom">玩的世界</span>
-        </h1>
-        <p class="hero__lead" data-i18n="hero.lead">成都东软学院在读 · 专注 Unity、C# 与玩法 / 系统开发，乐于把前沿技术落地进游戏。</p>
-        <div class="hero__actions">
-          <a class="link-underline" href="#work" data-i18n="hero.viewWork">查看作品</a>
-          <a class="link-underline" href="./assets/over.pdf" target="_blank" rel="noopener" data-i18n="hero.resume" data-i18n-attr="href:resume.href">下载简历</a>
+  <main id="main">
+    <section class="hero" id="top" data-enter aria-labelledby="hero-heading">
+      <div class="wrap hero-wrap">
+        <div class="hero-stage">
+          <h1 id="hero-heading" lang="en" aria-label="Form and Motion">
+            <span class="hero-type-window" aria-hidden="true">
+              <span class="hero-type-track">
+                <span class="hero-type-line"><span>Form <span class="hero-amp">&amp;</span></span><em>Motion.</em></span>
+                <span class="hero-type-line"><span>Form <span class="hero-amp">&amp;</span></span><em>Motion.</em></span>
+              </span>
+            </span>
+          </h1>
+          <div class="ring-anchor">
+            <button type="button" data-sculpture id="crown-poster" aria-label="进入群鸦">
+              <img id="iron" width="1254" height="1254" fetchpriority="high" src="games/ravenfall/crown.png" alt="">
+            </button>
+          </div>
+        </div>
+        <div class="hero-foot">
+          <p class="hero-identity">LXLXLX — <span>工程与交互设计</span></p>
+          <p class="hero-disciplines">客户端开发 · 仿真工程<br>网页设计 · 交互设计</p>
+          <a class="hero-explore" href="#about"><span class="scroll-mouse" aria-hidden="true"></span>向下探索</a>
+          <label class="type-motion-control" title="暂停或继续自动动效">
+            <input type="checkbox" aria-label="暂停自动动效">
+            <span class="type-motion-icon" aria-hidden="true"></span>
+          </label>
+          <a class="hero-work" href="#work">作品 <span aria-hidden="true">↗</span></a>
         </div>
       </div>
-      <div class="hero__cue mono" data-reveal aria-hidden="true"><span data-i18n="hero.cue">向下滚动</span> <span class="hero__cue-line"></span></div>
     </section>
-
-    <!-- 关于：I'M A ___ 动画面板 ×3 -->
-    <section class="section panels about-showcase" id="about">
-      <div class="container">
-        <div class="section__head section__head--row about-showcase__head">
-          <p class="eyebrow mono" data-reveal data-i18n="about.eyebrow">(01) 关于</p>
-          <h2 class="h2 display" data-split data-i18n="about.title">关于我</h2>
+    <section id="about" class="about" aria-labelledby="about-label">
+      <div class="wrap reading-layout">
+        <div class="about-copy">
+          <h2 class="chapter-label" id="about-label" data-text-reveal="heading" lang="en">(01) ABOUT</h2>
+          <p class="about-statement" id="about-heading">
+            <span data-text-reveal="line">我的主要方向是 <em lang="en">Unity</em> <span class="about-term">客户端</span>与 XR开发，并且有Unity <span class="about-term">相关项目经验</span>以及实习经历。</span>
+            <span data-text-reveal="line">我也具备交互和网页设计能力。</span>
+            <span class="about-ai" data-text-reveal="line">同时我对AI非常感兴趣，我了解AI的基本逻辑并且能够开发高效的 Skill 技能库并支持Agentic Workflow下的任务分发与工具利用(Tool Calling)，具备利用 AI 赋能生产力工具与创新的实战经验。</span>
+          </p>
+          <div class="about-body">
+            <p data-text-reveal="block">这是我的个人作品集网站，用来介绍我的开发方向、展示代表作，也让访客直接体验我做的网页交互。该网站使用HTML、CSS、JavaScript 和 WebGL 实现页面布局、滚动动效与交互。</p>
+            <p data-text-reveal="block" lang="en">This portfolio introduces my work as a developer and highlights selected projects. I built the site with HTML, CSS, JavaScript, and WebGL. Scroll to see the animations, or click the crown to rescue the lost ravens.</p>
+          </div>
         </div>
-
-        <article class="panel">
-          <div class="panel__text">
-            <p class="panel__im mono" data-reveal>I'M A</p>
-            <h2 class="panel__role display" data-split>UNITY CLIENT ENGINEER</h2>
-            <p class="panel__sub" data-reveal data-i18n="about.unitySub">负责把想法落地成可玩的 Demo</p>
-          </div>
-          <div class="panel__art" data-reveal aria-hidden="true">
-            <svg class="mk" viewBox="0 0 560 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="游戏引擎界面动画">
-              <rect x="8" y="8" width="544" height="364" rx="16" fill="#ffffff" stroke="#111111" stroke-width="2"/>
-              <line x1="8" y1="46" x2="552" y2="46" stroke="#e6e6e8" stroke-width="2"/>
-              <circle cx="30" cy="27" r="4" fill="none" stroke="#111111" stroke-width="1.5"/>
-              <circle cx="46" cy="27" r="4" fill="none" stroke="#111111" stroke-width="1.5"/>
-              <circle cx="62" cy="27" r="4" fill="none" stroke="#111111" stroke-width="1.5"/>
-              <circle class="mk-play" cx="500" cy="27" r="12" fill="#ff3b30"/>
-              <path class="mk-play" d="M495 21 L495 33 L507 27 Z" fill="#ffffff"/>
-              <rect x="24" y="62" width="120" height="234" rx="8" fill="#f6f6f7" stroke="#e6e6e8" stroke-width="1.5"/>
-              <rect x="36" y="80" width="82" height="8" rx="4" fill="#d7d7db"/>
-              <rect x="34" y="100" width="100" height="16" rx="5" fill="rgba(255,59,48,.14)"/>
-              <rect x="44" y="104" width="70" height="8" rx="4" fill="#ff3b30"/>
-              <rect x="44" y="128" width="74" height="8" rx="4" fill="#d7d7db"/>
-              <rect x="44" y="148" width="60" height="8" rx="4" fill="#d7d7db"/>
-              <rect x="36" y="172" width="82" height="8" rx="4" fill="#d7d7db"/>
-              <rect x="44" y="192" width="66" height="8" rx="4" fill="#d7d7db"/>
-              <rect x="160" y="62" width="236" height="198" rx="8" fill="#ffffff" stroke="#111111" stroke-width="2"/>
-              <line x1="178" y1="228" x2="378" y2="228" stroke="#e0e0e2" stroke-width="2"/>
-              <ellipse class="mk-shadow" cx="278" cy="230" rx="30" ry="7" fill="#111111" opacity="0.26"/>
-              <g class="mk-ball">
-                <circle cx="278" cy="200" r="24" fill="#ff3b30"/>
-                <line x1="278" y1="200" x2="316" y2="200" stroke="#ff3b30" stroke-width="2"/>
-                <line x1="278" y1="200" x2="278" y2="166" stroke="#111111" stroke-width="2"/>
-              </g>
-              <rect x="408" y="62" width="120" height="198" rx="8" fill="#f6f6f7" stroke="#e6e6e8" stroke-width="1.5"/>
-              <rect x="420" y="80" width="64" height="8" rx="4" fill="#c9c9ce"/>
-              <rect x="420" y="104" width="40" height="8" rx="4" fill="#d7d7db"/>
-              <rect x="470" y="104" width="46" height="8" rx="4" fill="#d7d7db"/>
-              <rect x="420" y="124" width="40" height="8" rx="4" fill="#d7d7db"/>
-              <rect x="470" y="124" width="46" height="8" rx="4" fill="#d7d7db"/>
-              <line x1="420" y1="152" x2="516" y2="152" stroke="#dcdce0" stroke-width="2"/>
-              <circle cx="470" cy="152" r="6" fill="#ff3b30"/>
-              <rect x="420" y="172" width="96" height="8" rx="4" fill="#d7d7db"/>
-              <rect x="420" y="192" width="70" height="8" rx="4" fill="#d7d7db"/>
-              <rect x="160" y="272" width="368" height="88" rx="8" fill="#f6f6f7" stroke="#e6e6e8" stroke-width="1.5"/>
-              <rect x="176" y="288" width="120" height="12" rx="6" fill="#d7d7db"/>
-              <rect x="304" y="288" width="80" height="12" rx="6" fill="#ff3b30" opacity="0.55"/>
-              <rect x="176" y="310" width="80" height="12" rx="6" fill="#d7d7db"/>
-              <rect x="264" y="310" width="140" height="12" rx="6" fill="#d7d7db"/>
-              <rect x="176" y="332" width="150" height="12" rx="6" fill="#d7d7db"/>
-              <rect x="334" y="332" width="60" height="12" rx="6" fill="#ff3b30" opacity="0.55"/>
-              <g class="mk-playhead">
-                <line x1="196" y1="280" x2="196" y2="352" stroke="#ff3b30" stroke-width="2"/>
-                <path d="M190 280 L202 280 L196 288 Z" fill="#ff3b30"/>
-              </g>
-            </svg>
-          </div>
-        </article>
-
-        <article class="panel">
-          <div class="panel__text">
-            <p class="panel__im mono" data-reveal>I'M A</p>
-            <h2 class="panel__role display" data-split>AI EXPLORER</h2>
-            <p class="panel__sub" data-reveal data-i18n="about.aiSub">探索 AI 驱动的游戏与工具链可能性</p>
-          </div>
-          <div class="panel__art" data-reveal aria-hidden="true">
-            <svg class="mk" viewBox="0 0 560 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="神经网络动画">
-              <rect x="8" y="8" width="544" height="364" rx="16" fill="#ffffff" stroke="#111111" stroke-width="2"/>
-              <line x1="8" y1="46" x2="552" y2="46" stroke="#e6e6e8" stroke-width="2"/>
-              <circle cx="30" cy="27" r="4" fill="none" stroke="#111111" stroke-width="1.5"/>
-              <circle cx="46" cy="27" r="4" fill="none" stroke="#111111" stroke-width="1.5"/>
-              <circle cx="62" cy="27" r="4" fill="none" stroke="#111111" stroke-width="1.5"/>
-              <circle class="ai-live" cx="502" cy="27" r="6" fill="#ff3b30"/>
-              <g class="ai-edge" stroke="#cdcdd2" stroke-width="1.5" fill="none">
-                <line x1="140" y1="140" x2="300" y2="120"/><line x1="140" y1="140" x2="300" y2="185"/><line x1="140" y1="140" x2="300" y2="250"/>
-                <line x1="140" y1="200" x2="300" y2="120"/><line x1="140" y1="200" x2="300" y2="185"/><line x1="140" y1="200" x2="300" y2="250"/>
-                <line x1="140" y1="260" x2="300" y2="120"/><line x1="140" y1="260" x2="300" y2="185"/><line x1="140" y1="260" x2="300" y2="250"/>
-                <line x1="300" y1="120" x2="450" y2="160"/><line x1="300" y1="120" x2="450" y2="225"/>
-                <line x1="300" y1="185" x2="450" y2="160"/><line x1="300" y1="185" x2="450" y2="225"/>
-                <line x1="300" y1="250" x2="450" y2="160"/><line x1="300" y1="250" x2="450" y2="225"/>
-              </g>
-              <g fill="#ffffff" stroke="#111111" stroke-width="2">
-                <circle class="ai-node" style="animation-delay:0ms" cx="140" cy="140" r="13"/>
-                <circle class="ai-node" style="animation-delay:200ms" cx="140" cy="200" r="13" fill="#ff3b30"/>
-                <circle class="ai-node" style="animation-delay:400ms" cx="140" cy="260" r="13"/>
-                <circle class="ai-node" style="animation-delay:150ms" cx="300" cy="120" r="13"/>
-                <circle class="ai-node" style="animation-delay:500ms" cx="300" cy="185" r="13" fill="#ff3b30"/>
-                <circle class="ai-node" style="animation-delay:300ms" cx="300" cy="250" r="13"/>
-                <circle class="ai-node" style="animation-delay:650ms" cx="450" cy="160" r="13" fill="#ff3b30"/>
-                <circle class="ai-node" style="animation-delay:350ms" cx="450" cy="225" r="13"/>
-              </g>
-              <rect x="70" y="300" width="420" height="46" rx="9" fill="#f6f6f7" stroke="#e6e6e8" stroke-width="1.5"/>
-              <rect x="88" y="318" width="280" height="10" rx="5" fill="#d7d7db"/>
-              <rect class="ai-cursor" x="378" y="312" width="3" height="22" fill="#ff3b30"/>
-              <rect x="452" y="313" width="22" height="20" rx="5" fill="#ff3b30"/>
-            </svg>
-          </div>
-        </article>
-
-        <article class="panel">
-          <div class="panel__text">
-            <p class="panel__im mono" data-reveal>I'M A</p>
-            <h2 class="panel__role display" data-split>GAME ENTHUSIAST</h2>
-            <p class="panel__sub" data-reveal data-i18n="about.gameSub">热爱玩法设计与互动体验构建</p>
-          </div>
-          <div class="panel__art" data-reveal aria-hidden="true">
-            <svg class="mk" viewBox="0 0 560 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="游戏与手柄动画">
-              <rect x="8" y="8" width="544" height="364" rx="16" fill="#ffffff" stroke="#111111" stroke-width="2"/>
-              <line x1="8" y1="46" x2="552" y2="46" stroke="#e6e6e8" stroke-width="2"/>
-              <circle cx="30" cy="27" r="4" fill="none" stroke="#111111" stroke-width="1.5"/>
-              <circle cx="46" cy="27" r="4" fill="none" stroke="#111111" stroke-width="1.5"/>
-              <circle cx="62" cy="27" r="4" fill="none" stroke="#111111" stroke-width="1.5"/>
-              <rect x="70" y="62" width="420" height="178" rx="8" fill="#ffffff" stroke="#111111" stroke-width="2"/>
-              <circle cx="92" cy="84" r="5" fill="#ff3b30"/>
-              <circle cx="108" cy="84" r="5" fill="#ff3b30"/>
-              <circle cx="124" cy="84" r="5" fill="none" stroke="#111111" stroke-width="1.5"/>
-              <rect x="410" y="80" width="58" height="8" rx="4" fill="#d7d7db"/>
-              <rect x="432" y="94" width="36" height="8" rx="4" fill="#d7d7db"/>
-              <line x1="86" y1="210" x2="474" y2="210" stroke="#e0e0e2" stroke-width="2"/>
-              <ellipse cx="134" cy="212" rx="16" ry="4" fill="#111111" opacity="0.18"/>
-              <g class="gm-hop"><rect x="120" y="178" width="28" height="28" rx="6" fill="#ff3b30"/></g>
-              <g class="gm-coin"><circle cx="402" cy="150" r="13" fill="none" stroke="#111111" stroke-width="2"/><circle cx="402" cy="150" r="5" fill="#ff3b30"/></g>
-              <rect x="160" y="266" width="240" height="82" rx="30" fill="#f6f6f7" stroke="#111111" stroke-width="2"/>
-              <rect x="204" y="290" width="12" height="36" rx="3" fill="#111111"/>
-              <rect x="192" y="302" width="36" height="12" rx="3" fill="#111111"/>
-              <circle cx="346" cy="300" r="12" fill="none" stroke="#111111" stroke-width="2"/>
-              <circle class="gm-btn" cx="376" cy="314" r="12" fill="#ff3b30"/>
-            </svg>
-          </div>
-        </article>
-
       </div>
     </section>
-
-    <section class="section" id="skills">
-      <div class="container">
-        <div class="section__head section__head--row">
-          <p class="eyebrow mono" data-reveal data-i18n="skills.eyebrow">(02) 技能</p>
-          <h2 class="h2 display" data-split data-i18n="skills.title">能力栈</h2>
+    <section id="skills" class="skills" aria-labelledby="skills-heading">
+      <div class="wrap reading-layout">
+        <div class="skills-content">
+          <h2 class="chapter-label" id="skills-heading" data-text-reveal="heading" lang="en">(02) SKILLS</h2>
+          <ol class="skill-list">
+            <li><span class="skill-index" data-text-reveal="line" aria-hidden="true">01</span><div><h3 lang="en" data-text-reveal="line">UNITY CLIENT</h3><p>使用Unity引擎创建游戏或应用程序的客户端部分。</p></div></li>
+            <li><span class="skill-index" data-text-reveal="line" aria-hidden="true">02</span><div><h3 lang="en" data-text-reveal="line">XR</h3><p>用 Unity 制作 VR 体验，设计空间界面、操作方式与即时反馈。</p></div></li>
+            <li><span class="skill-index" data-text-reveal="line" aria-hidden="true">03</span><div><h3 lang="en" data-text-reveal="line">PROMPT</h3><p>把任务拆成指令、示例和输出要求，测试并调整提示词，让结果更稳定。</p></div></li>
+            <li><span class="skill-index" data-text-reveal="line" aria-hidden="true">04</span><div><h3 lang="en" data-text-reveal="line">TOOL CALLING</h3><p>为模型定义可调用的工具和参数，接入外部接口并处理执行结果。</p></div></li>
+            <li><span class="skill-index" data-text-reveal="line" aria-hidden="true">05</span><div><h3 lang="en" data-text-reveal="line">INTERACTION</h3><p>梳理操作路径和界面状态，让用户知道操作是否生效、下一步可以做什么。</p></div></li>
+            <li><span class="skill-index" data-text-reveal="line" aria-hidden="true">06</span><div><h3 lang="en" data-text-reveal="line">WEB DESIGN</h3><p>用版式、字体和动效组织内容，让页面在桌面和手机上都清晰易读。</p></div></li>
+          </ol>
         </div>
-        <div class="skill-scenes" aria-label="技能栈" data-i18n-attr="aria-label:skills.label">
-          <article class="skill-scene" data-reveal>
-            <div class="skill-scene__word display" aria-hidden="true">ENGINE</div>
-            <div class="skill-scene__body">
-              <span class="skill-scene__idx mono">01</span>
-              <h3 class="skill-scene__title mono">ENGINE</h3>
-              <ul class="skill-list">
-                <li>Unity</li>
-                <li>URP</li>
-                <li>UGUI</li>
-                <li>XR Interaction Toolkit</li>
-                <li>DOTween</li>
-              </ul>
-              <p class="skill-scene__note" data-i18n="skills.engineNote">负责场景、交互、UI 与运行时系统搭建</p>
+      </div>
+    </section>
+    <section id="work" class="work" data-moment="pinned-chapters" aria-labelledby="work-heading">
+      <div class="wrap mo-pc__grid">
+        <div class="mo-pc__text">
+          <div class="section-head"><div class="chapter-label" data-text-reveal="heading" lang="en">(03) SELECTED WORK</div>
+            <h2 id="work-heading" data-text-reveal="heading">视觉实验</h2></div>
+          <ol class="mo-pc__steps">
+            <li class="mo-pc__step">
+              <h3><button class="project-link"><span class="micro">01</span><span class="project-title">SUNKEN TRACE</span><span class="jump" aria-hidden="true">↗</span></button></h3>
+              <p><span class="project-subtitle">沉迹</span> · <span class="project-type">Game Jam</span> · <span class="project-focus">2D 探索与收集</span></p>
+              <figure class="mo-pc__visual"><img src="projects/sunken-trace/cover-3x2.webp" srcset="projects/sunken-trace/cover-3x2-432.webp 432w, projects/sunken-trace/cover-3x2-864.webp 864w, projects/sunken-trace/cover-3x2.webp 1440w" sizes="(max-width:639px) calc(100vw - 40px), (max-width:1023px) 43vw, 50vw" loading="lazy" width="1440" height="960" alt="《沉迹》游戏封面，暗金色的飞船与游戏标题。"></figure>
+              <template class="project-info">
+                <div class="works-case-summary">
+                  <p class="works-case-lead" lang="en">Plot a course on a faded star chart. Follow the radar to unearth relics of a lost civilization, one planet at a time.</p>
+                  <p class="works-case-note">驾驶一艘老旧的飞船，在星图上选择目的地，再循着雷达信号寻找埋藏的遗物。《沉迹》是我们在 Game Jam 中完成的 2D 探索收集游戏，我负责游戏程序开发。</p>
+                </div>
+                <dl class="works-case-facts">
+                  <dt>项目名称</dt><dd>沉迹</dd>
+                  <dt>技术栈</dt><dd>Unity 2D / C# / uGUI / Animator / Git</dd>
+                  <dt>标签</dt><dd>Game Jam · 2D 探索 · 硬核收集</dd>
+                  <dt>链接</dt><dd><a class="works-case-live" href="https://www.gmhub.com/game/10380" target="_blank" rel="noopener noreferrer" aria-label="沉迹 · GmHub 作品页（新窗口）"><span class="works-case-underline">GmHub 作品页</span><span class="works-case-link-arrow" aria-hidden="true">↗</span></a></dd>
+                </dl>
+              </template>
+              <template class="project-gallery">
+                <img src="projects/sunken-trace/2.webp" srcset="projects/sunken-trace/2-432.webp 432w, projects/sunken-trace/2-864.webp 864w, projects/sunken-trace/2.webp 1440w" sizes="auto, 100vw" loading="lazy" decoding="async" width="1440" height="810" alt="《沉迹》中的雷达控制台。">
+                <img src="projects/sunken-trace/3.webp" srcset="projects/sunken-trace/3-432.webp 432w, projects/sunken-trace/3-864.webp 864w, projects/sunken-trace/3.webp 1440w" sizes="auto, 100vw" loading="lazy" decoding="async" width="1440" height="810" alt="《沉迹》中的星图界面。">
+                <img src="projects/sunken-trace/4.webp" srcset="projects/sunken-trace/4-432.webp 432w, projects/sunken-trace/4-864.webp 864w, projects/sunken-trace/4.webp 1440w" sizes="auto, 100vw" loading="lazy" decoding="async" width="1440" height="810" alt="《沉迹》中的飞船舱室。">
+                <img src="projects/sunken-trace/5.webp" srcset="projects/sunken-trace/5-432.webp 432w, projects/sunken-trace/5-864.webp 864w, projects/sunken-trace/5.webp 1440w" sizes="auto, 100vw" loading="lazy" decoding="async" width="1440" height="810" alt="《沉迹》中的遗物与飞船。">
+              </template>
+            </li>
+            <li class="mo-pc__step">
+              <h3><button class="project-link"><span class="micro">02</span><span class="project-title">SURGERY VR</span><span class="jump" aria-hidden="true">↗</span></button></h3>
+              <p><span class="project-subtitle">骨穿手术虚拟仿真</span> · <span class="project-type">企业实习项目</span> · <span class="project-focus">医疗仿真 · XR 交互</span></p>
+              <figure class="mo-pc__visual"><img src="projects/medical-vr/1.webp" srcset="projects/medical-vr/1-432.webp 432w, projects/medical-vr/1-864.webp 864w, projects/medical-vr/1.webp 1440w" sizes="(max-width:639px) calc(100vw - 40px), (max-width:1023px) 43vw, 50vw" loading="lazy" width="1440" height="960" alt="骨穿手术 VR 项目封面，红蓝色调的头显与口罩。"></figure>
+              <template class="project-info">
+                <div class="works-case-summary">
+                  <p class="works-case-lead" lang="en">In this virtual operating room, you can adjust the needle angle by hand and check its position in two X-ray views.</p>
+                  <p class="works-case-note">实习期间，我独立完成了骨穿手术仿真项目的全部 VR 交互，包括射线选择、器械抓取和穿刺操作。练习时，可以通过双屏透视影像确认针尖位置，实时查看进针角度与注入量。</p>
+                </div>
+                <dl class="works-case-facts">
+                  <dt>项目名称</dt><dd>骨穿手术虚拟仿真</dd>
+                  <dt>技术栈</dt><dd>Unity / C# / PICO SDK<br>XR Interaction Toolkit / uGUI<br>Physics.Raycast / RenderTexture</dd>
+                  <dt>标签</dt><dd>企业实习 · 医疗仿真<br>XR 交互 · PICO 4 Pro</dd>
+                  <dt>链接</dt><dd><a class="works-case-live" href="projects/medical-vr/demo.mp4" target="_blank" rel="noopener noreferrer" aria-label="骨穿手术虚拟仿真 · 实机演示（新窗口）"><span class="works-case-underline">实机演示</span><span class="works-case-link-arrow" aria-hidden="true">↗</span></a></dd>
+                </dl>
+              </template>
+              <template class="project-gallery">
+                <img src="projects/medical-vr/2.webp" srcset="projects/medical-vr/2-432.webp 432w, projects/medical-vr/2-864.webp 864w, projects/medical-vr/2.webp 1440w" sizes="auto, 100vw" loading="lazy" decoding="async" width="1440" height="960" alt="手术室中的无影灯和手术台。">
+                <img src="projects/medical-vr/3.webp" srcset="projects/medical-vr/3-432.webp 432w, projects/medical-vr/3-864.webp 864w, projects/medical-vr/3.webp 1440w" sizes="auto, 100vw" loading="lazy" decoding="async" width="1440" height="960" alt="骨穿手术模拟中的双屏影像反馈。">
+                <img src="projects/medical-vr/4.webp" srcset="projects/medical-vr/4-432.webp 432w, projects/medical-vr/4-864.webp 864w, projects/medical-vr/4.webp 1440w" sizes="auto, 100vw" loading="lazy" decoding="async" width="1440" height="960" alt="虚拟手抓取手术器械。">
+              </template>
+            </li>
+            <li class="mo-pc__step">
+              <h3><button class="project-link"><span class="micro">03</span><span class="project-title">AREA GRID</span><span class="jump" aria-hidden="true">↗</span></button></h3>
+              <p><span class="project-subtitle">数字矩阵</span> · <span class="project-type">Unity WebGL</span> · <span class="project-focus">2D 逻辑解谜</span></p>
+              <figure class="mo-pc__visual"><img src="projects/area-grid/1.webp" srcset="projects/area-grid/1-432.webp 432w, projects/area-grid/1-864.webp 864w, projects/area-grid/1.webp 1440w" sizes="(max-width:639px) calc(100vw - 40px), (max-width:1023px) 43vw, 50vw" loading="lazy" width="1440" height="960" alt="Area Grid 游戏封面，黄色背景上的标题与数字方块。"></figure>
+              <template class="project-info">
+                <div class="works-case-summary">
+                  <p class="works-case-lead" lang="en">Three plus five makes eight. Draw a rectangle around both numbers that covers exactly eight squares. Will the next pair still fit?</p>
+                  <p class="works-case-note">每个矩形恰好框住两个数字，面积等于两数之和。怎样才能把整块棋盘铺满？我独立完成了这款 32 关解谜游戏的玩法设计与开发，实现了框选预览、计时冻结和进度保存。</p>
+                </div>
+                <dl class="works-case-facts">
+                  <dt>项目名称</dt><dd>数字矩阵</dd>
+                  <dt>技术栈</dt><dd>Unity 2022.3 / C# / uGUI<br>WebGL / JSON / PlayerPrefs</dd>
+                  <dt>标签</dt><dd>个人项目 · 2D 逻辑解谜 · 32 关</dd>
+                  <dt>链接</dt><dd><a class="works-case-live" href="https://github.com/Liuxuan134679/game-tool/tree/main/shudu" target="_blank" rel="noopener noreferrer" aria-label="数字矩阵 · GitHub 项目（新窗口）"><span class="works-case-underline">GitHub 项目</span><span class="works-case-link-arrow" aria-hidden="true">↗</span></a></dd>
+                </dl>
+              </template>
+              <template class="project-gallery">
+                <img src="projects/area-grid/2.webp" srcset="projects/area-grid/2-432.webp 432w, projects/area-grid/2-864.webp 864w, projects/area-grid/2.webp 1440w" sizes="auto, 100vw" loading="lazy" decoding="async" width="1440" height="960" alt="Area Grid 的星级与 32 个关卡。">
+                <img src="projects/area-grid/3.webp" srcset="projects/area-grid/3-432.webp 432w, projects/area-grid/3-864.webp 864w, projects/area-grid/3.webp 1440w" sizes="auto, 100vw" loading="lazy" decoding="async" width="1440" height="960" alt="Area Grid 中用雪花秒表冻结 10 秒倒计时。">
+                <img src="projects/area-grid/4.webp" srcset="projects/area-grid/4-432.webp 432w, projects/area-grid/4-864.webp 864w, projects/area-grid/4.webp 1440w" sizes="auto, 100vw" loading="lazy" decoding="async" width="1440" height="960" alt="Area Grid 中数字 3 与 5 配对组成八格。">
+              </template>
+            </li>
+          </ol>
+        </div>
+        <div class="mo-pc__visuals"></div>
+      </div>
+    </section>
+    <section id="lab" class="lab" aria-labelledby="lab-heading">
+      <div class="wrap lab-layout">
+        <div class="lab-copy">
+          <div class="chapter-label" lang="en">(04) FLIGHT MODE</div>
+          <span class="lab-corner-note">RAVENFALL　 / 　群鸦</span>
+          <h2 id="lab-heading">群鸦</h2>
+          <p>风暴冲散了鸦群。<br>带它们回家。</p>
+          <button type="button" class="lab-link" data-enter-sky>进入雾海 <span aria-hidden="true">↗</span></button>
+        </div>
+        <figure class="lab-art" aria-hidden="true"></figure>
+      </div>
+    </section>
+    <section id="contact" class="contact" aria-labelledby="contact-heading">
+      <div class="wrap chapter-grid">
+        <div class="chapter-label" data-text-reveal="heading" lang="en">(05) CONTACT</div>
+        <div class="contact-copy"><h2 id="contact-heading" data-text-reveal="heading">联系我</h2><p class="contact-note"><a href="mailto:k463882702022@163.com">k463882702022@163.com</a></p></div>
+      </div>
+      <div class="contact-desktop" hidden data-contact-desktop>
+        <div class="contact-grid">
+          <p class="contact-kicker chapter-label" data-contact-reveal lang="en">(05) CONTACT</p>
+          <div class="contact-stage">
+            <h2 class="contact-display" id="contact-desktop-heading" lang="en" aria-label="Say hello">
+              <span class="contact-line" data-contact-line><span data-contact-ink>SAY</span></span>
+              <span class="contact-line" data-contact-line><span data-contact-ink>HELLO.</span></span>
+            </h2>
+            <div class="contact-crown" aria-hidden="true"></div>
+          </div>
+          <div class="contact-actions">
+            <div class="contact-main-action" data-contact-reveal>
+              <a class="contact-mail" href="mailto:k463882702022@163.com" data-contact-mail><span>发邮件</span> <span aria-hidden="true">↗</span></a>
             </div>
-          </article>
-
-          <article class="skill-scene skill-scene--reverse" data-reveal>
-            <div class="skill-scene__word skill-scene__word--solid display" aria-hidden="true">CODE</div>
-            <div class="skill-scene__body">
-              <span class="skill-scene__idx mono">02</span>
-              <h3 class="skill-scene__title mono">CODE</h3>
-              <ul class="skill-list">
-                <li>C#</li>
-                <li>C++</li>
-                <li>Lua</li>
-                <li>Python</li>
-                <li>Git</li>
-              </ul>
-              <p class="skill-scene__note" data-i18n="skills.codeNote">关注模块拆分、状态管理、工具化与可维护性</p>
+            <div class="contact-secondary" data-contact-reveal style="--contact-delay:80ms">
+              <span>作品索引</span>
+              <a href="#work" class="contact-link-small">查看作品 <span aria-hidden="true">↗</span></a>
             </div>
-          </article>
-
-          <article class="skill-scene" data-reveal>
-            <div class="skill-scene__word display" aria-hidden="true">TECH</div>
-            <div class="skill-scene__body">
-              <span class="skill-scene__idx mono">03</span>
-              <h3 class="skill-scene__title mono">TECH</h3>
-              <ul class="skill-list">
-                <li>Shader</li>
-                <li>AI Integration</li>
-                <li>3D Reconstruction</li>
-                <li>Editor Tools</li>
-              </ul>
-              <p class="skill-scene__note" data-i18n="skills.techNote">把技术点转成可展示、可运行、可复用的功能</p>
+            <div class="contact-secondary" data-contact-reveal style="--contact-delay:160ms">
+              <span>更多信息</span>
+              <a href="#about" class="contact-link-small">关于我 <span aria-hidden="true">→</span></a>
             </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="work">
-      <div class="container">
-        <div class="section__head section__head--row">
-          <p class="eyebrow mono" data-reveal data-i18n="work.eyebrow">(03) 作品</p>
-          <h2 class="h2 display" data-split data-i18n="work.title">精选作品</h2>
-        </div>
-        <div class="works" id="works"></div>
-      </div>
-    </section>
-
-    <section class="section section--invert" id="contact">
-      <div class="container">
-        <p class="eyebrow mono" data-reveal data-i18n="contact.eyebrow">(04) 联系</p>
-        <a class="contact__mail display" href="mailto:k463882702022@163.com" data-split>k463882702022@163.com</a>
-        <p class="contact__note" data-reveal data-i18n="contact.note">正在寻找游戏 / 客户端程序方向的实习或全职机会。</p>
-        <div class="contact__links" data-reveal>
-          <a class="link-underline link-underline--light" href="https://github.com/Liuxuan134679" target="_blank" rel="noopener">GitHub</a>
-          <a class="link-underline link-underline--light" href="https://liuxuan134679.itch.io/" target="_blank" rel="noopener">itch.io</a>
+          </div>
         </div>
       </div>
     </section>
   </main>
-
-  <footer class="footer">
-    <div class="container footer__inner">
-      <span class="mono">© <span id="year"></span> <span data-i18n="footer.name">刘炫</span></span>
-      <a class="mono link-underline" href="#home" data-i18n="footer.top">回到顶部 ↑</a>
+  <footer class="site-footer"><div class="wrap"><span class="micro">© LXLXLX</span><a class="top-link btn" href="#top">回到顶部 <span aria-hidden="true">↑</span></a></div></footer>
+  <div id="cast" aria-hidden="true"></div>
+  <div id="shade" aria-hidden="true"></div>
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <button type="button" id="touch" aria-label="进入群鸦" hidden></button>
+  <button type="button" id="dock" aria-label="进入群鸦" hidden>
+   <svg viewBox="0 0 60 40" aria-hidden="true" width="32"><path d="M7 9Q19 26 24 16L30 2L36 16Q40 26 53 9L47 34Q30 31 13 34Z" stroke="#d9b571" stroke-width="1.6" fill="none"/><path d="M30 13L35 21 30 28 25 21Z" fill="#eec77c"/></svg>
+   <span>群鸦</span>
+  </button>
+  
+  <div id="passage" role="dialog" aria-modal="true" aria-label="群鸦，穿过王冠" hidden>
+    <button id="return-site" type="button"><svg viewBox="0 0 24 18" width="21" height="18" aria-hidden="true"><path d="M9 3L3 9 9 15 M3 9H22"/></svg>返回网站</button>
+  </div>
+  <div id="flight" hidden role="dialog" aria-modal="true" aria-label="群鸦" tabindex="-1"></div>
+  <img id="skyline" alt="" hidden data-src="games/ravenfall/sky.png">
+  <div id="flight-notice" hidden role="status"><span>正在准备云海…</span><button type="button" aria-label="关闭提示">×</button></div>
+  <dialog id="project-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-wrap">
+      <div class="dialog-bar"><span class="micro" id="dialog-index"></span><button type="button" class="close-project" aria-label="关闭作品">关闭 <span aria-hidden="true">×</span></button></div>
+      <img id="dialog-image" alt="" width="1440" height="960">
+      <div class="dialog-copy"><h2 id="dialog-title"></h2></div>
+      <div id="dialog-gallery"></div>
+      <button class="next-project" type="button">下一件作品 <span aria-hidden="true">→</span></button>
     </div>
-  </footer>
-
-  <script src="./i18n.js?v=20260709-1"></script>
-  <script src="./projects.js?v=20260709-1"></script>
-  <script src="./main.js?v=20260709-1"></script>
+  </dialog>
 </body>
 </html>

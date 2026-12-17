@@ -1,0 +1,88 @@
+.ring-anchor {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(36vw, 62svh, 720px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+}
+.ring-anchor > .object-shell { inset: 0; width: 100% }
+.ring-caption { display: none }
+.object-shell.ring-floating {
+  --dock-size: 76px;
+  --dock-inset: 22px;
+  position: fixed;
+  z-index: 11;
+  left: 0;
+  top: 0;
+  width: var(--ring-size);
+  transform: translate3d(var(--ring-x), var(--ring-y), 0);
+  cursor: pointer;
+  border-radius: 50%;
+}
+.ring-floating::before {
+  content: "";
+  position: absolute;
+  inset: -1px -3px -14px;
+  z-index: -1;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  opacity: var(--dock-opacity,0);
+}
+.ring-floating::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 78% 16% 6%;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(79,64,49,.14), transparent 68%);
+  transform: rotate(-12deg);
+  opacity: calc(1 - var(--dock-opacity, 0));
+}
+.ring-floating[data-docked] .ring-caption {
+  position: absolute;
+  display: block;
+  inset: auto 0 0;
+  transform: translateY(40%);
+  font: 600 10px/1.4 var(--sans);
+  letter-spacing: .04em;
+}
+.ring-floating:not([data-docked]):is(:hover,:focus-visible) .ring-caption {
+  display: block;
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  font: 600 12px/1.4 var(--sans);
+}
+html:has(#lab-dialog[open]) .ring-floating { visibility: hidden }
+html:has(#lab-dialog[open], #project-dialog[open]) { overflow: hidden }
+#lab-dialog {
+  width: min(850px, calc(100% - 32px));
+  color: #f0efe9;
+  background: #1b1d1b;
+  border: 1px solid #51544d;
+}
+.lab-bar,.lab-instructions { margin-inline: clamp(16px, 3vw, 42px) }
+.lab-bar { display: flex; align-items: center; justify-content: space-between; padding-block: 12px; border-bottom: 1px solid #444740 }
+.lab-bar h2 { margin: 0; font-size: clamp(18px, 2vw, 24px) }
+.lab-bar button { min-height: 44px; padding-inline: 8px; font-size: 14px; touch-action: manipulation }
+.lab-bar button span { margin-left: 6px }
+[data-lab-stage] {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: clamp(140px, 53svh, 520px);
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+[data-lab-stage]:active { cursor: grabbing }
+[data-lab-stage]:focus-visible { outline-offset: -6px }
+[data-lab-stage] :is(img,canvas) { grid-area: 1/1; display: block; width: min(90%, 51svh, 500px); aspect-ratio: 1; height: auto; pointer-events: none; object-fit: contain }
+.lab-instructions { padding-block: 14px 18px; border-top: 1px solid #444740; color: #c6c7be; font: 400 14px/1.6 var(--sans) }
+@media (max-width: 639px) {
+  .ring-anchor { width: clamp(160px, min(65vw, 35svh), 340px) }
+  .object-shell.ring-floating { --dock-size: 58px; --dock-inset: 16px }
+}
