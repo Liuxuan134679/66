@@ -90,10 +90,6 @@
           <p class="hero-identity">LXLXLX — <span>工程与交互设计</span></p>
           <p class="hero-disciplines">客户端开发 · 仿真工程<br>网页设计 · 交互设计</p>
           <a class="hero-explore" href="#about"><span class="scroll-mouse" aria-hidden="true"></span>向下探索</a>
-          <label class="type-motion-control" title="暂停或继续自动动效">
-            <input type="checkbox" aria-label="暂停自动动效">
-            <span class="type-motion-icon" aria-hidden="true"></span>
-          </label>
           <a class="hero-work" href="#work">作品 <span aria-hidden="true">↗</span></a>
         </div>
       </div>
@@ -261,10 +257,16 @@
    <span>群鸦</span>
   </button>
 
-  <div id="passage" role="dialog" aria-modal="true" aria-label="群鸦，穿过王冠" hidden>
-    <button id="return-site" type="button"><svg viewBox="0 0 24 18" width="21" height="18" aria-hidden="true"><path d="M9 3L3 9 9 15 M3 9H22"/></svg>返回网站</button>
+  <div id="ravenfall" tabindex="-1">
+    <div id="passage" hidden>
+      <button id="return-site" type="button"><svg viewBox="0 0 24 18" width="21" height="18" aria-hidden="true"><path d="M9 3L3 9 9 15 M3 9H22"/></svg>返回网站</button>
+    </div>
+    <div id="flight" hidden tabindex="-1"></div>
+    <button type="button" id="mode-switch" lang="en" role="switch" aria-label="Flight mode" aria-checked="false" hidden>
+      <span aria-hidden="true">WORK</span>
+      <span aria-hidden="true">FLIGHT</span>
+    </button>
   </div>
-  <div id="flight" hidden role="dialog" aria-modal="true" aria-label="群鸦" tabindex="-1"></div>
   <img id="skyline" alt="" hidden data-src="games/ravenfall/sky.png">
   <div id="flight-notice" hidden role="status"><span>正在准备云海…</span><button type="button" aria-label="关闭提示">×</button></div>
   <dialog id="project-dialog" aria-labelledby="dialog-title">

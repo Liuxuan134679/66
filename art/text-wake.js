@@ -3,7 +3,6 @@
 
   const desktop = matchMedia('(min-width:1024px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
   const root = document.documentElement;
-  const pause = document.querySelector('.type-motion-control input');
   const scene = document.querySelector('#contact [data-contact-desktop]');
   if (!scene) return;
   const targets = [...scene.querySelectorAll('[data-contact-line]')];
@@ -21,7 +20,7 @@
   let fieldX, fieldY, weights, coverage, encoded, canvas, renderer, prev, velocity = 0, frame = 0, isPressed = false;
 
   function allowed() {
-    return desktop.matches && !pause?.checked && !root.dataset.entry && root.dataset.motion!=='off' && !isPressed &&
+    return desktop.matches && !root.dataset.entry && root.dataset.motion!=='off' && !isPressed &&
       !document.hidden && !document.querySelector('dialog[open]') &&
       (window.getSelection()?.type !== 'Range');
   }
@@ -440,7 +439,6 @@
     else invalidate();
   }
   desktop.addEventListener('change',sync);
-  pause?.addEventListener('change',stop);
   window.addEventListener('pointerdown',()=>{isPressed=true;stop();},{passive:true});
   window.addEventListener('pointerup',()=>{isPressed=false;},{passive:true});
   window.addEventListener('pointercancel',()=>{isPressed=false;stop();},{passive:true});

@@ -1,13 +1,15 @@
 'use strict';
 (()=>{
+  const modeSwitch=document.getElementById('mode-switch');
+  modeSwitch.hidden=false;
   if(!window.THREE||typeof makeCoronet!=='function'){
     const warn=()=>{const notice=document.getElementById('flight-notice');notice.firstElementChild.textContent='未能加载群鸦，请刷新网页后重试。';notice.hidden=false;};
     document.querySelector('#flight-notice button').onclick=()=>document.getElementById('flight-notice').hidden=true;
-    document.querySelectorAll('#crown-poster,[data-enter-sky]').forEach(b=>b.onclick=warn);
+    document.querySelectorAll('#mode-switch,#crown-poster,[data-enter-sky]').forEach(b=>b.onclick=warn);
     return;
   }
   const T=THREE,$=q=>document.querySelector(q),root=document.documentElement;
-  const layer=$('#stage'),cast=$('#cast'),go=$('#touch'),badge=$('#dock');
+  const layer=$('#stage'),cast=$('#cast'),go=$('#touch'),badge=$('#dock'),experience=$('#ravenfall');
   const passage=$('#passage'),back=$('#return-site'),host=$('#flight'),poster=$('#crown-poster');
   const notice=$('#flight-notice'),sound=$('.ref-sound'),sky=$('#skyline');
   const audio=createFlightAudio();
@@ -15,7 +17,7 @@
   const contact=$('#contact'),landing=$('.contact-crown');
   let journey;
   const heroScale=Number(getComputedStyle(anchor).getPropertyValue('--crown-scale'))||1;
-  const freeze=$('.type-motion-control input'),reduce=matchMedia('(prefers-reduced-motion:reduce)');
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)');
   const stay=[...document.querySelectorAll('body > main,body > header,body > footer')];
   const v3=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),pi=Math.PI,deg=pi/180,S=(a,b,t)=>smooth(t,a,b),bell=(x,s)=>Math.exp(-(x*x)/(s*s));
   const span=7.8,windowShot=2.08,previewScale=.8;
@@ -90,7 +92,7 @@
     mark();
   }
   function readPage(){
-    const activeRail=work.classList.contains('works-enhanced')&&!freeze.checked&&!reduce.matches;
+    const activeRail=work.classList.contains('works-enhanced')&&!reduce.matches;
     root.toggleAttribute('data-journey',activeRail);
     const a=anchor.getBoundingClientRect(),w=work.getBoundingClientRect(),r=lab.getBoundingClientRect();
     const exit=root.hasAttribute('data-contact-live')?1-contact.getBoundingClientRect().top/H:0;
@@ -104,7 +106,7 @@
     const cy=mix(a.top+.5*a.height+scrollY,H*.515,focus);
     const x=mix(mix(center,W-edge,stop),r.left+r.width*.5,night)/W;
     const y=mix(mix(cy,H-edge-8,stop),r.top+r.height*.5,night)/H;
-    const t=clock,active=(1-dock)*(reduce.matches||freeze.checked?0:1);
+    const t=clock,active=(1-dock)*(reduce.matches?0:1);
     const idle=active*(1-focus)*(1-night),weight=idle*(W<640?.63:1);
     const breath=Math.sin(t*1.08-.34);
     const lift=active*.0052*breath+weight*(.0085*breath+.0027*Math.sin(t*2.16+.8));
@@ -145,7 +147,6 @@
     for(const el of [go,badge]){el.style.left=x;el.style.top=y;}
     const base=w*(.89+.05*p.idle),open=p.zoom*previewScale*Math.min(.74*H,.92*W);
     const hit=mix(base,Math.max(base,open),S(.02,.78,progress));
-    // Leave the motion switch below the crown accessible.
     go.style.setProperty('--size',(p.zoom>1?Math.min(hit,W,Math.max(240,H-132)):hit)+'px');
     go.hidden=p.dock>.825||(p.weight===1&&p.end<.81)||p.landing>.02;
     cast.style.width=w*(.63-2.4*p.lift)+'px';cast.style.left=x;cast.style.top=(p.y-p.lift)*H+w*.41+'px';
@@ -310,10 +311,6 @@
     // Let the guide cross the rim once. Afterwards the same stencil cuts the guide and the clouds.
     const through=!!returning||t>=2.03;
     cast.style.opacity=(1-p.night)*(1-p.dock)*(.79+12*p.lift)*(1-S(.02,1.04,shot));
-    if(p.dock>.79){
-      const f=1-S(.04,.39,shot);
-      badge.hidden=f<=0;badge.style.opacity=f;badge.style.pointerEvents='none';
-    }
     if(show){
       // Limit the city's fragment work from the first glimpse, even during rotation.
       const crop=shot<3.02;
@@ -351,9 +348,27 @@
     notice.firstElementChild.textContent=text;
     notice.hidden=false;
   }
+  function setModeSwitch(flight,busy=false){
+    modeSwitch.setAttribute('aria-checked',String(flight));
+    modeSwitch.disabled=busy;
+  }
+  function setModal(active){
+    stay.forEach(el=>el.inert=active);
+    if(active){
+      experience.setAttribute('role','dialog');
+      experience.setAttribute('aria-modal','true');
+      experience.setAttribute('aria-label','群鸦');
+    }else{
+      for(const attr of ['role','aria-modal','aria-label'])experience.removeAttribute(attr);
+    }
+  }
   function cancel(){
     notice.hidden=true;
-    if(queued){queued=false;trigger=null;audio.enable(false);}
+    if(!queued)return;
+    queued=false;
+    setModeSwitch(false);
+    trigger?.focus({preventScroll:true});trigger=null;
+    audio.enable(false);
   }
   notice.querySelector('button').onclick=cancel;
   function prepare(){
@@ -377,19 +392,25 @@
       }
       if(queued)enter();
     }).catch(err=>{
+      const showError=queued||!notice.hidden;
       loading=null;queued=false;failed=true;audio.enable(false);
+      setModeSwitch(false);
       console.error(err);
-      if(!notice.hidden)message('群鸦载入失败，请刷新页面后重试。');
+      if(showError)message('群鸦载入失败，请刷新页面后重试。');
     });
     return loading;
   }
   function enter(event){
-    if(viewing||$('dialog[open]'))return;
+    if(viewing)return;
+    if($('dialog[open]')){
+      if(queued)cancel();
+      return;
+    }
     if(failed){message('无法加载群鸦，请检查 WebGL 和本地资源后刷新。');return;}
     if(event?.currentTarget)trigger=event.currentTarget;
     if(sound.getAttribute('aria-pressed')==='true')audio.enable(true);
     if(!ready||!game){
-      queued=true;message('正在准备云海…');
+      queued=true;setModeSwitch(false,true);message('正在准备云海…');
       if(ready)prepare();
       return;
     }
@@ -407,7 +428,8 @@
         ownsHistory=true;
       }catch{ownsHistory=false;}
     }
-    stay.forEach(el=>el.inert=true);
+    setModal(true);
+    setModeSwitch(true,true);
     root.dataset.film='intro';viewing=true;
     endPreview(true);
     go.hidden=badge.hidden=true;
@@ -423,19 +445,17 @@
     root.dataset.film='play';
     playing=true;
     game.begin({leader:hero,guide,elapsed:span,clock:span-3.09});
+    setModeSwitch(true);
     mark();
   }
   function exit(){
     if(!viewing||returning)return;
     if(ownsHistory&&location.hash==='#fly'&&history.state?.ravenfall){
-      ownsHistory=false;
       history.back();
-    }else{
-      if(location.hash==='#fly'){
-        try{history.replaceState(null,'',location.pathname+location.search);}catch{}
-      }
-      leave();
+    }else if(location.hash==='#fly'){
+      try{history.replaceState(null,'',location.pathname+location.search);}catch{}
     }
+    leave();
   }
   function leave(){
     if(!viewing||returning)return;
@@ -443,21 +463,26 @@
     passage.hidden=true;
     if(playing)game.stop();
     audio.enable(false);
+    setModeSwitch(false,true);
     const shot=Math.min(3.59,rimTime(at));
-    if(shot<.073||reduce.matches){finish();return;}
     returning={shot,begin:shot,clock:0,span:.34+.42*shot,early:at<2.09};
-    root.dataset.film='return';prev=0;mark();
+    root.dataset.film='return';prev=0;
+    experience.focus({preventScroll:true});
+    mark();
   }
   function finish(){
     viewing=playing=false;returning=null;
     resume=0;rate=1;
     view.scene.visible=false;actors.visible=true;
     delete root.dataset.film;
-    stay.forEach(el=>el.inert=false);
+    setModal(false);
+    setModeSwitch(false);
     if(Math.abs(scrollY-originY)>1)scrollTo({top:originY,behavior:'instant'});
     if(!from?.open)sceneryOffset=0;
     from=null;prev=0;
-    rest();trigger?.focus({preventScroll:true});trigger=null;mark();
+    rest();
+    const focus=trigger!==document.body&&trigger?.getClientRects().length?trigger:modeSwitch;
+    focus.focus({preventScroll:true});trigger=null;mark();
     if(location.hash==='#fly')enter();
   }
   function ask(){if(!request&&!document.hidden)request=requestAnimationFrame(tick);}
@@ -467,7 +492,7 @@
     go.removeAttribute('data-aim');
   }
   function canPreview(){
-    return ready&&!viewing&&!failed&&!queued&&!freeze.checked&&!reduce.matches&&
+    return ready&&!viewing&&!failed&&!queued&&!reduce.matches&&
       !document.hidden&&!root.dataset.entry&&scrollY<.28*H&&!$('dialog[open]');
   }
   function endPreview(commit=false){
@@ -547,7 +572,7 @@
       }
       ask();return;
     }
-    const still=freeze.checked||reduce.matches;
+    const still=reduce.matches;
     if(preview&&!preview.scroll){
       if(still||$('dialog[open]'))endPreview();
       else{
@@ -563,6 +588,10 @@
     if(!still&&draw)ask();
   }
   for(const el of [poster,go,badge,$('[data-enter-sky]')])el.addEventListener('click',enter);
+  modeSwitch.addEventListener('click',event=>{
+    if(viewing)exit();
+    else enter(event);
+  });
   go.onpointerenter=go.onpointermove=e=>{
     if(e.pointerType!=='mouse')return;
     pointer.set(2*e.clientX/W-1,1-2*e.clientY/H);
@@ -594,9 +623,10 @@
     if(!playing&&e.code==='Space'&&e.target!==back){e.preventDefault();return;}
     if(e.key==='Tab'){
       const panel=playing?host.shadowRoot:passage;
-      const items=[...panel.querySelectorAll('button')].filter(b=>b.getClientRects().length&&!b.disabled);
-      const first=items[0],last=items.at(-1),focus=playing?panel.activeElement:document.activeElement;
-      if(!focus||focus===(e.shiftKey?first:last)){
+      const items=[...panel.querySelectorAll('button'),modeSwitch].filter(b=>b.getClientRects().length&&!b.disabled);
+      const first=items[0],last=items.at(-1);
+      const focus=panel.activeElement||document.activeElement;
+      if(!items.includes(focus)||focus===(e.shiftKey?first:last)){
         e.preventDefault();(e.shiftKey?last:first)?.focus();
       }
     }
@@ -607,7 +637,7 @@
     e.stopPropagation();
   },{passive:false,capture:true});
   window.addEventListener('pointermove',e=>{
-    if(viewing||freeze.checked||reduce.matches)return;
+    if(viewing||reduce.matches)return;
     aimX=clamp(e.clientX/W*2-1,-1,1);aimY=clamp(e.clientY/H*2-1,-1,1);
   },{passive:true});
   window.addEventListener('scroll',()=>{
@@ -619,7 +649,7 @@
     }
     closePreview();
   },{passive:true});
-  freeze.addEventListener('change',mark);reduce.addEventListener('change',mark);
+  reduce.addEventListener('change',mark);
   document.addEventListener('visibilitychange',()=>{
     if(document.hidden){clearHover();endPreview();}
     if(viewing)audio.enable(!document.hidden&&!returning&&sound.getAttribute('aria-pressed')==='true');
@@ -637,11 +667,14 @@
   layer.addEventListener('webglcontextlost',event=>{
     clearHover();endPreview();
     delete root.dataset.journey;delete root.dataset.crownRail;
-    event.preventDefault();failed=true;ready=false;
+    event.preventDefault();failed=true;ready=queued=false;
+    audio.enable(false);setModeSwitch(false);
     if(viewing){
       if(playing)game.stop();
-      audio.enable(false);viewing=playing=false;returning=null;
-      stay.forEach(el=>el.inert=false);delete root.dataset.film;
+      viewing=playing=false;returning=null;
+      setModal(false);delete root.dataset.film;
+      if(Math.abs(scrollY-originY)>1)scrollTo({top:originY,behavior:'instant'});
+      modeSwitch.focus({preventScroll:true});
     }
     passage.hidden=go.hidden=badge.hidden=cast.hidden=true;
     poster.hidden=false;
@@ -670,7 +703,9 @@
   }
   boot().catch(err=>{
     failed=true;audio.enable(false);
+    setModeSwitch(false);
     if(queued||location.hash==='#fly')message('无法加载群鸦，请检查 WebGL 和本地资源后刷新。');
+    queued=false;
     console.error(err);
   });
 })();

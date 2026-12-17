@@ -28,6 +28,35 @@ html,body{overflow-x:clip}
   60%,100%{transform:scale(1);opacity:0}
 }
 #dock{display:grid;place-content:center;justify-items:center;gap:2px;font:500 11px var(--sans);letter-spacing:.14em;width:66px;box-shadow:0 2px 13px #100d0826;background:#1c1c1c;color:#f0ebdd;border:1px solid #d3ba8055}
+#ravenfall{
+  --mode-bottom:max(18px,2.3svh,env(safe-area-inset-bottom));
+  --mode-clearance:calc(var(--mode-bottom) + 52px);
+}
+#ravenfall:focus{outline:none}
+#mode-switch{
+  --switch-paper:var(--paper);--switch-ink:var(--ink);
+  position:fixed;left:50%;bottom:var(--mode-bottom);z-index:33;
+  transform:translateX(-50%);isolation:isolate;touch-action:manipulation;
+  display:grid;grid-template-columns:1fr 1fr;place-items:center;
+  width:clamp(90px,calc(100vw - 208px),184px);height:44px;padding:3px;
+  border:1px solid var(--line);border-radius:100px;
+  background:var(--switch-paper);color:var(--switch-ink);
+  box-shadow:0 3px 12px #1e1c231f;font:600 12px/1 var(--sans);
+}
+#mode-switch::before{
+  content:"";position:absolute;z-index:-1;inset:3px auto 3px 3px;
+  width:calc(50% - 3px);border-radius:100px;background:var(--switch-ink);
+  transition:transform .38s cubic-bezier(.19,1,.22,1);
+}
+#mode-switch[aria-checked="true"]::before{transform:translateX(100%)}
+#mode-switch[aria-checked="false"] span:first-child,
+#mode-switch[aria-checked="true"] span:last-child{color:var(--switch-paper)}
+#mode-switch:disabled{cursor:wait}
+html[data-film] #mode-switch{
+  --switch-paper:#1c1c1c;--switch-ink:#f0ebdd;border-color:#f0ebdd55;
+}
+html[data-entry] #mode-switch,html:has(dialog[open]) #mode-switch{visibility:hidden}
+@media(prefers-reduced-motion:reduce){#mode-switch::before{transition:none}}
 #lab .lab-art{aspect-ratio:1}
 #lab .lab-art:after{content:"";position:absolute;inset:-22%;background:radial-gradient(closest-side,#e4ddce52,#c4bbbd26 59%,transparent);pointer-events:none}
 #main #lab{color:var(--sky-lab-ink,#efeee8)}
@@ -49,7 +78,7 @@ html[data-film] .mast{visibility:hidden}
 #passage :focus-visible,#touch:focus-visible,#dock:focus-visible{outline:2px solid #997034;outline-offset:3px}
 #flight-notice{position:fixed;top:76svh;left:50%;transform:translateX(-50%);z-index:34;padding:6px 10px 6px 16px;max-width:94vw;white-space:normal;line-height:1.6}
 #flight-notice button{font-size:21px;min-width:32px;height:32px}
-:is(#flight,#passage,#dock,#touch,#crown-poster,#flight-notice)[hidden]{display:none!important}
+:is(#flight,#passage,#mode-switch,#dock,#touch,#crown-poster,#flight-notice)[hidden]{display:none!important}
 html[data-film],html:has(#project-dialog[open]){overflow:hidden;overscroll-behavior:none}
 html[data-film] :is(main,header,footer){pointer-events:none;touch-action:none}
 html[data-film] :is(.ref-pointer,[data-text-wake]),html:has(dialog[open]) :is(#stage,#touch,#cast,#dock){visibility:hidden}

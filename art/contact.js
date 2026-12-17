@@ -11,12 +11,11 @@
   const lines = [...scene.querySelectorAll('[data-contact-line]')];
   const topLink = document.querySelector('.site-footer .top-link');
   const contactLink = document.querySelector('.mast a[href="#contact"]');
-  const pause = document.querySelector('.type-motion-control input');
   lines[1].style.setProperty('--contact-delay','100ms');
   const clamp = (n,a,b)=>Math.max(a,Math.min(b,n));
   const mix = (x,y,k)=>x+(y-x)*k;
   let af=0, travel=0, active=false;
-  const allowsMotion = () => active && !reduce.matches && root.dataset.motion!=='off' && !pause?.checked;
+  const allowsMotion = () => active && !reduce.matches && root.dataset.motion!=='off';
   function fit() {
     if (!active) return;
     const cap = Math.max(72,Math.min(innerHeight*.304,385));
@@ -88,7 +87,6 @@
   addEventListener('resize',()=>{sync();},{passive:true});
   addEventListener('pageshow',sync);
   document.addEventListener('visibilitychange',queue);
-  pause?.addEventListener('change',queue);
   document.fonts?.ready.then(fit);
   desktop.addEventListener('change',sync);
   reduce.addEventListener('change',queue);

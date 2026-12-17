@@ -42,7 +42,6 @@
     delete about.dataset.refLive;
     delete skills.dataset.refLive;
     footer.style.removeProperty('--ref-foot-offset');
-    footer.style.removeProperty('--ref-control-visible');
     pointer.hidden = true;
     active = false;
   }
@@ -54,7 +53,6 @@
     const top = el => el.getBoundingClientRect().top;
     const heroHeight = hero.offsetHeight;
     const footerOffset = Math.min(heroHeight * .38, scrollY * .22);
-    const showMotionControl = top(work) > vh * .22;
     const headlineIn = !aboutSeen && top(aboutLines[0]) <= vh * .78;
     const biosIn = !bodySeen && top(aboutBody[0]) <= vh * .83;
     const labelA = top(aboutLabel) < vh * .92;
@@ -68,7 +66,6 @@
     }
 
     footer.style.setProperty('--ref-foot-offset', footerOffset.toFixed(2) + 'px');
-    footer.style.setProperty('--ref-control-visible', showMotionControl ? 'visible' : 'hidden');
 
     // One-time text reveals, independently of the reversible scroll focus.
     if (headlineIn) {

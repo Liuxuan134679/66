@@ -26,36 +26,14 @@
     font-size:12px;
     --foot-lift:calc(max(32px,4.7svh) - max(16px,3.45svh,env(safe-area-inset-bottom)));
   }
-  .hero-foot > :not(.type-motion-control) {
+  .hero-foot > * {
     translate:0 calc(var(--ref-foot-offset,0px) - var(--foot-lift));
   }
   .hero-foot > p {z-index:1}
 
   @media(prefers-reduced-motion:no-preference) {
-    /* Keep the fixed switch attached to the viewport during the opening fade. */
     [data-opening="playing"] .hero-foot {animation-name:ref-foot-open}
     @keyframes ref-foot-open {from{opacity:0}to{opacity:1}}
-    .hero-foot .type-motion-control {
-      position:fixed;left:50%;bottom:max(18px,2.3svh);transform:translateX(-50%);
-      grid-template-columns:1fr 1fr;gap:0;padding:3px;
-      width:184px;height:44px;border-radius:100px;background:var(--paper);
-      border:1px solid var(--line);box-shadow:0 3px 12px rgba(30,28,23,.12);
-      font:500 12px/1 var(--sans);isolation:isolate;outline-offset:1px;
-    }
-    .type-motion-control:not(:has(input:focus-visible)) {visibility:var(--ref-control-visible,visible)}
-    .type-motion-control input {z-index:3}
-    .type-motion-control .type-motion-icon,
-    .type-motion-control input:checked + .type-motion-icon {
-      position:absolute;z-index:-1;inset:3px auto 3px 3px;height:auto;
-      width:calc(50% - 3px);border:0;border-radius:100px;
-      background:var(--ink);pointer-events:none;transition:transform .38s cubic-bezier(.19,1,.22,1);
-    }
-    .type-motion-control input:checked + .type-motion-icon {transform:translateX(100%)}
-    .type-motion-control::before,.type-motion-control::after {pointer-events:none}
-    .type-motion-control::before {content:'动效';color:var(--paper)}
-    .type-motion-control::after {content:'静止';color:var(--ink)}
-    .type-motion-control:has(input:checked)::before {color:var(--ink)}
-    .type-motion-control:has(input:checked)::after {color:var(--paper)}
   }
 
   :is(#about,#skills) {

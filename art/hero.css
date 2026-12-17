@@ -47,9 +47,7 @@
 }
 
 [data-opening="pending"] .hero-type-track,
-[data-opening="pending"] .scroll-mouse::before,
-.hero:has(.type-motion-control input:checked) .hero-type-track,
-.hero:has(.type-motion-control input:checked) .scroll-mouse::before {
+[data-opening="pending"] .scroll-mouse::before {
   animation-play-state: paused;
 }
 
@@ -64,7 +62,7 @@
 }
 
 .hero-foot > * { grid-row: 1 }
-.hero-foot > :is(a, .type-motion-control) { z-index: 12 }
+.hero-foot > a { z-index: 12 }
 .hero-identity { grid-column: 1 }
 .hero-identity span { display: inline-block }
 .hero-disciplines { grid-column: 2; color: var(--muted); font-weight: 500 }
@@ -108,46 +106,6 @@
   76%, 100% { transform: translateY(.56em) }
 }
 
-.type-motion-control {
-  grid-column: 1 / -1;
-  justify-self: center;
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  cursor: pointer;
-}
-
-.type-motion-control input {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  opacity: 0;
-  cursor: pointer;
-}
-
-.type-motion-icon {
-  width: 10px;
-  height: 12px;
-  border-inline: 2px solid var(--ink);
-}
-
-.type-motion-control input:checked + .type-motion-icon {
-  width: 0;
-  height: 0;
-  border: solid transparent;
-  border-width: 6px 0 6px 10px;
-  border-left-color: var(--ink);
-}
-
-.type-motion-control:focus-within {
-  outline: 2px solid var(--accent);
-  outline-offset: -4px;
-}
-
 @media (max-width: 639px) {
   .hero #hero-heading { font-size: clamp(88px, 28vw, 170px) }
   .hero-foot {
@@ -158,13 +116,13 @@
   .hero-identity, .hero-disciplines { padding-block-end: 0 }
   .hero-identity { padding-inline-end: 8px }
   .hero-disciplines { font-size: 11px }
-  .hero-foot a, .type-motion-control { grid-row: 2 }
+  .hero-foot a { grid-row: 2 }
   .hero-foot .hero-explore { grid-column: 1 }
   .hero-foot .hero-work { grid-column: 2 }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .type-motion-control, .hero-type-line + .hero-type-line { display: none }
+  .hero-type-line + .hero-type-line { display: none }
   .hero-type-track { width: 100%; animation: none }
   .hero-type-line { width: 100%; min-width: 0; justify-content: space-between; padding-inline: var(--margin) }
   .hero #hero-heading { font-size: min(10.5vw, 26svh) }

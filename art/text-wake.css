@@ -3,8 +3,6 @@
   .text-wake-layer {position:fixed;inset:0;width:100%;height:100%;z-index:8;pointer-events:none}
   .text-wake-layer[hidden] {display:none}
   .text-wake-source, .text-wake-source * {-webkit-text-fill-color:transparent}
-  html:has(.type-motion-control input:checked) :is(.text-wake-source,.text-wake-source *) {-webkit-text-fill-color:currentColor}
-  html:has(.type-motion-control input:checked) .text-wake-layer {display:none}
 }
 @media (max-width:1023px), (hover:none), (pointer:coarse), (prefers-reduced-motion:reduce) {
   .text-wake-layer {display:none}
