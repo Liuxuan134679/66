@@ -29,12 +29,9 @@ html,body{overflow-x:clip}
 }
 #dock{display:grid;place-content:center;justify-items:center;gap:2px;font:500 11px var(--sans);letter-spacing:.14em;width:66px;box-shadow:0 2px 13px #100d0826;background:#1c1c1c;color:#f0ebdd;border:1px solid #d3ba8055}
 #lab .lab-art{aspect-ratio:1}
-#lab .lab-art:before{opacity:0}
 #lab .lab-art:after{content:"";position:absolute;inset:-22%;background:radial-gradient(closest-side,#e4ddce52,#c4bbbd26 59%,transparent);pointer-events:none}
 #main #lab{color:var(--sky-lab-ink,#efeee8)}
 #lab h2{font-family:'Noto Serif SC','Songti SC',SimSun,serif}
-#lab .chapter-label{color:inherit}
-.hero .form-hint{display:none}
 
 #flight,#passage{position:fixed;inset:0;z-index:32}
 #passage{pointer-events:none;touch-action:none}
@@ -61,14 +58,12 @@ html[data-film] #flight-notice{display:none}
   #dock{width:54px}
   #lab .lab-art{height:min(40svh,79vw);width:min(40svh,79vw);margin:0 auto}
   #lab .lab-layout{min-height:100svh}
-  #lab .lab-copy{position:relative}
   #lab .lab-copy h2{margin-top:20px}
   #passage button{top:max(16px,env(safe-area-inset-top));height:38px}
   #return-site{left:4vw}
 }
 @media(max-width:639px){.ring-anchor{width:clamp(160px,min(65vw,35svh),340px)}}
 @media(max-height:520px){#passage button{top:9px}}
-@media(prefers-reduced-motion:reduce){.hero-type-track{animation:none}}
 
 /* The crown sits below the work photos only while the horizontal rail is on screen. */
 html[data-crown-rail] #main {isolation:auto}

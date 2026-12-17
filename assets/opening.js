@@ -37,9 +37,7 @@
       return;
     }
     root.dataset.entry = 'leaving';
-    window.lxOpeningStart = performance.now();
     root.dataset.opening = 'playing';
-    document.dispatchEvent(new Event('lx:opening-start'));
     openingTimer = setTimeout(finish, 1000);
   }
 

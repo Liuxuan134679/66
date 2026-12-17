@@ -53,18 +53,6 @@
   animation-play-state: paused;
 }
 
-.hero .form-hint {
-  position: absolute;
-  right: 0;
-  bottom: 20px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--muted);
-  white-space: nowrap;
-  font-size: 11px;
-}
-
 .hero-foot {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -162,7 +150,6 @@
 
 @media (max-width: 639px) {
   .hero #hero-heading { font-size: clamp(88px, 28vw, 170px) }
-  .hero .form-hint { bottom: 14px; white-space: normal; gap: 5px }
   .hero-foot {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     row-gap: 6px;

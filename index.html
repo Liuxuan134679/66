@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-type="service" data-buttons="arrow" data-radius="sharp" data-motion="live">
+<html lang="zh-CN" data-motion="live">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -13,7 +13,6 @@
   <meta property="og:type" content="website">
   <meta property="og:image" content="projects/sunken-trace/cover-3x2.webp">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/motion/motion.css">
   <link rel="stylesheet" href="assets/moments/pinned-chapters/moment.css">
   <link rel="stylesheet" href="site.css">
   <link rel="stylesheet" href="art/hero.css">
@@ -24,10 +23,10 @@
   <link rel="stylesheet" href="art/lab-layout.css">
   <link rel="stylesheet" href="art/text-wake.css">
   <link rel="stylesheet" href="games/ravenfall/portal.css">
-  <script src="assets/load-motion.js" defer></script>
   <script src="site.js" defer></script>
   <script src="art/desktop-motion.js" defer></script>
   <script src="art/works-rail.js" defer></script>
+  <script src="assets/moments/pinned-chapters/moment.js" defer></script>
   <script src="art/contact.js" defer></script>
   <script src="art/scroll-sky.js" defer></script>
   <script src="art/text-wake.js" defer></script>
@@ -57,7 +56,7 @@
     </div>
   </div>
   <script src="assets/opening.js"></script>
-  <header class="mast nav" lang="en">
+  <header class="mast" lang="en">
     <a class="skip-link" href="#main">Skip to content</a>
     <nav class="mast-inner wrap" aria-label="Main navigation">
       <a class="wordmark" href="#top" aria-label="LXLXLX home">LXLXLX<span>.</span></a>
@@ -70,7 +69,7 @@
     </nav>
   </header>
   <main id="main">
-    <section class="hero" id="top" data-enter aria-labelledby="hero-heading">
+    <section class="hero" id="top" aria-labelledby="hero-heading">
       <div class="wrap hero-wrap">
         <div class="hero-stage">
           <h1 id="hero-heading" lang="en" aria-label="Form and Motion">
@@ -230,14 +229,14 @@
           <p class="contact-kicker chapter-label" data-contact-reveal lang="en">(05) CONTACT</p>
           <div class="contact-stage">
             <h2 class="contact-display" id="contact-desktop-heading" lang="en" aria-label="Say hello">
-              <span class="contact-line" data-contact-line><span data-contact-ink>SAY</span></span>
-              <span class="contact-line" data-contact-line><span data-contact-ink>HELLO.</span></span>
+              <span class="contact-line" data-contact-line><span>SAY</span></span>
+              <span class="contact-line" data-contact-line><span>HELLO.</span></span>
             </h2>
             <div class="contact-crown" aria-hidden="true"></div>
           </div>
           <div class="contact-actions">
             <div class="contact-main-action" data-contact-reveal>
-              <a class="contact-mail" href="mailto:k463882702022@163.com" data-contact-mail><span>发邮件</span> <span aria-hidden="true">↗</span></a>
+              <a class="contact-mail" href="mailto:k463882702022@163.com"><span>发邮件</span> <span aria-hidden="true">↗</span></a>
             </div>
             <div class="contact-secondary" data-contact-reveal style="--contact-delay:80ms">
               <span>作品索引</span>
@@ -261,7 +260,7 @@
    <svg viewBox="0 0 60 40" aria-hidden="true" width="32"><path d="M7 9Q19 26 24 16L30 2L36 16Q40 26 53 9L47 34Q30 31 13 34Z" stroke="#d9b571" stroke-width="1.6" fill="none"/><path d="M30 13L35 21 30 28 25 21Z" fill="#eec77c"/></svg>
    <span>群鸦</span>
   </button>
-  
+
   <div id="passage" role="dialog" aria-modal="true" aria-label="群鸦，穿过王冠" hidden>
     <button id="return-site" type="button"><svg viewBox="0 0 24 18" width="21" height="18" aria-hidden="true"><path d="M9 3L3 9 9 15 M3 9H22"/></svg>返回网站</button>
   </div>

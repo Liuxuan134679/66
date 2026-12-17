@@ -21,7 +21,6 @@
   }
 
   #main > .hero {overflow:visible}
-  .hero .form-hint {display:none}
   .hero-foot {
     margin-inline:calc(2.8vw - var(--margin));
     font-size:12px;

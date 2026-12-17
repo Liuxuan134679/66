@@ -1,4 +1,3 @@
-/* Visual arrangement only. The existing exhibit image, dialog and handlers stay untouched. */
 .lab-corner-note {display:none}
 @media(min-width:1024px) and (hover:hover) and (pointer:fine) {
   #lab {border-block-width:0}
@@ -40,8 +39,6 @@
     top:50%;left:50%;translate:-50% -50%;
     width:var(--lab-frame);aspect-ratio:1;margin:0;z-index:0;pointer-events:none;
   }
-  #lab .lab-art::before {width:84%;border-color:currentColor;opacity:.10}
-  #lab .lab-art img {width:100%;height:100%;max-width:none;object-fit:contain}
   @media(max-height:590px) {
     #lab .lab-layout {--lab-safe-top:max(calc(var(--nav-h) + 15px),9.6svh)}
     #lab .lab-copy h2 {font-size:clamp(28px,3.1vw,48px)}
