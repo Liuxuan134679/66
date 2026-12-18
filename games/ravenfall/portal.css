@@ -6,6 +6,11 @@
 html,body{overflow-x:clip}
 #stage,#shade{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 #stage{z-index:24}
+.work-reveal{display:none;position:absolute;z-index:-1;pointer-events:none}
+@media(min-width:1024px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  #main > section,.site-footer{position:relative;isolation:isolate}
+  .work-reveal:not([hidden]){display:block}
+}
 #shade{z-index:22;background:var(--paper);opacity:0}
 #cast{pointer-events:none;position:fixed;z-index:21;transform:translate(-50%,-50%);aspect-ratio:10.5;background:radial-gradient(closest-side,#443b2336,transparent);filter:blur(6px)}
 #touch,#dock{z-index:26;position:fixed;left:0;top:0;aspect-ratio:1;touch-action:manipulation;cursor:pointer;border-radius:50%;transform:translate(-50%,-50%)}
@@ -16,9 +21,10 @@ html,body{overflow-x:clip}
 }
 #touch::before{
   width:70px;height:70px;border:2px solid #000;
-  background:radial-gradient(circle,#000 2px,transparent 2.6px);
+  background:radial-gradient(circle,#000 2px,#fff5dc9c 2.55px,transparent 3.25px);
+  box-shadow:0 0 0 1px #fff5dc80;
 }
-#touch::after{width:156px;height:156px;border:2px solid #000}
+#touch::after{width:156px;height:156px;border:2px solid #000;box-shadow:0 0 0 1px #fff5dc80}
 #touch[data-aim]{cursor:none}
 #touch[data-aim]::before{opacity:1}
 #touch[data-aim]::after{animation:crown-pulse 2.5s linear infinite}
@@ -81,7 +87,7 @@ html[data-film] .mast{visibility:hidden}
 :is(#flight,#passage,#mode-switch,#dock,#touch,#crown-poster,#flight-notice)[hidden]{display:none!important}
 html[data-film],html:has(#project-dialog[open]){overflow:hidden;overscroll-behavior:none}
 html[data-film] :is(main,header,footer){pointer-events:none;touch-action:none}
-html[data-film] :is(.ref-pointer,[data-text-wake]),html:has(dialog[open]) :is(#stage,#touch,#cast,#dock){visibility:hidden}
+html[data-film] :is(.ref-pointer,[data-text-wake],.work-reveal),html:has(dialog[open]) :is(#stage,#touch,#cast,#dock,.work-reveal){visibility:hidden}
 html[data-film] #flight-notice{display:none}
 @media(max-width:820px){
   #dock{width:54px}

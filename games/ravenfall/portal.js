@@ -32,12 +32,18 @@
   let preview=null,hoverTimer=0,leaveTimer=0;
   let sceneryOffset=0;
   let W,H,ratio,unit,clock=0,aimX=0,aimY=0,eyeX=0,eyeY=0,hover=0,hot=0;
-  let request=0,prev=0,dirty=true,ready=false,queued=false,air,coronet,view,game;
+  let request=0,prev=0,dirty=true,ready=false,queued=false,moveSpace,air,coronet,view,game;
   let loading=null,failed=false,playing=false,ownsHistory=false;
   let viewing=false,returning=null,from,originY,trigger,at=0;
   const portalScene=new T.Scene(),birdsScene=new T.Scene(),city=new T.Scene(),foyer=new T.Scene(),maskScene=new T.Scene();
   const lens=new T.PerspectiveCamera(33,1,.021,355);
   const camera=new T.PerspectiveCamera(53,1,.042,295),flat=new T.Camera();
+  const workCamera=new T.PerspectiveCamera(53,1,.042,295);
+  workCamera.position.set(0,3.5,10);
+  workCamera.rotation.set(-.20,-.055,0,'YXZ');
+  workCamera.updateMatrixWorld();
+  let workTime=0;
+  const workReveal=createWorkReveal(drawWorkSky,ask);
   const actors=new T.Group(),flock=createRavens(actors,1,true),hero=flock.hero,guide=flock.followers[0];
   city.add(actors);
   birdsScene.add(guide);
@@ -86,6 +92,7 @@
   function resize(){
     W=innerWidth;H=innerHeight;ratio=W/H;unit=Math.min(1,ratio*.83);
     camera.aspect=lens.aspect=ratio;camera.updateProjectionMatrix();
+    workCamera.aspect=ratio;workCamera.updateProjectionMatrix();
     renderer.setPixelRatio(Math.min(Math.max(devicePixelRatio||1,W<600?1.5:1.17),1.8,Math.sqrt(2360000/(W*H))));
     renderer.setSize(W,H,false);
     if(from)from=readPage();
@@ -199,6 +206,17 @@
     r.visible=t<3.7&&radius>.002;
     gleam.visible=r.visible&&(t<1.49||spark>.001);
     return {x,y,radius:radius*lens.zoom};
+  }
+  function drawWorkSky(dt){
+    workTime+=dt*.6;
+    const actorsWereVisible=actors.visible;
+    actors.visible=false;
+    try{
+      moveSpace(29+workTime*13,workTime,-.16,0,ratio,0,0,0,13,0,workCamera);
+      renderer.render(city,workCamera);
+    }finally{
+      actors.visible=actorsWereVisible;
+    }
   }
   function rest(dt=0){
     const p=readPage();
@@ -378,7 +396,7 @@
       const texture=new T.Texture(sky);
       texture.minFilter=T.LinearFilter;texture.generateMipmaps=false;texture.needsUpdate=true;
       mistMat.uniforms.cloud.value=texture;
-      const moveSpace=buildAirspace(city);
+      moveSpace=buildAirspace(city);
       // Carry the sky travelled during hover into the game, without spending tutorial time.
       air=(m,time,...args)=>moveSpace(m+20*sceneryOffset,time+sceneryOffset,...args);
       view=createView(renderer,city,camera,air);
@@ -402,6 +420,7 @@
   }
   function enter(event){
     if(viewing)return;
+    workReveal.clear();
     if($('dialog[open]')){
       if(queued)cancel();
       return;
@@ -573,19 +592,19 @@
       ask();return;
     }
     const still=reduce.matches;
-    if(preview&&!preview.scroll){
-      if(still||$('dialog[open]'))endPreview();
-      else{
-        drawPreview(dt);prev=now;dirty=false;ask();return;
-      }
-    }
+    if(preview&&!preview.scroll&&(still||$('dialog[open]')))endPreview();
     if(!dirty&&still)return;
-    if(!dirty&&!root.hasAttribute('data-crown-rail')&&!preview&&elapsed<.025){ask();return;}
+    if(!dirty&&!root.hasAttribute('data-crown-rail')&&!preview&&!workReveal.active&&elapsed<.025){ask();return;}
+    // Copy the brush to its section canvases before the crown draws on the shared renderer.
+    const revealing=workReveal.draw(renderer,W,H,now,dt);
+    if(preview&&!preview.scroll){
+      drawPreview(dt);prev=now;dirty=false;ask();return;
+    }
     if(!still)clock+=dt;
     const gl=1-Math.exp(-dt*7);
     eyeX=mix(eyeX,aimX,gl);eyeY=mix(eyeY,aimY,gl);hot=mix(hot,hover,gl);
     const draw=rest(dt);prev=now;dirty=false;
-    if(!still&&draw)ask();
+    if(!still&&(draw||revealing))ask();
   }
   for(const el of [poster,go,badge,$('[data-enter-sky]')])el.addEventListener('click',enter);
   modeSwitch.addEventListener('click',event=>{
@@ -639,6 +658,7 @@
   window.addEventListener('pointermove',e=>{
     if(viewing||reduce.matches)return;
     aimX=clamp(e.clientX/W*2-1,-1,1);aimY=clamp(e.clientY/H*2-1,-1,1);
+    if(ready&&game&&!failed&&!queued)workReveal.move(e);
   },{passive:true});
   window.addEventListener('scroll',()=>{
     if(viewing)return;
@@ -651,7 +671,7 @@
   },{passive:true});
   reduce.addEventListener('change',mark);
   document.addEventListener('visibilitychange',()=>{
-    if(document.hidden){clearHover();endPreview();}
+    if(document.hidden){clearHover();endPreview();workReveal.clear();}
     if(viewing)audio.enable(!document.hidden&&!returning&&sound.getAttribute('aria-pressed')==='true');
     prev=0;mark();
   });
@@ -665,7 +685,7 @@
     }
   });
   layer.addEventListener('webglcontextlost',event=>{
-    clearHover();endPreview();
+    clearHover();endPreview();workReveal.clear();
     delete root.dataset.journey;delete root.dataset.crownRail;
     event.preventDefault();failed=true;ready=queued=false;
     audio.enable(false);setModeSwitch(false);

@@ -4,7 +4,8 @@ function buildAirspace(scene) {
   let seed=911;
   function random(){seed=(1664525*seed+1013904223)>>>0;return seed/4294967296;}
   const range=(a,b)=>a+(b-a)*random();
-  const fog=new T.Color(0xe9e6e2),dark=new T.Color(0x8b8a8e);
+  const haze=new T.Color(0xe9e6e2),stormHaze=new T.Color(0x8b8a8e);
+  const fog=new T.Color(0x9aafc9),stormFog=new T.Color(0x897c9b),dawnFog=new T.Color(0xf4e0c4);
   scene.fog=new T.FogExp2(fog,.013);
   const hemi=new T.HemisphereLight(0xf5f4f5,0x96939b,1.35);
   const sun=new T.DirectionalLight(0xfff9f3,1.8);
@@ -43,14 +44,48 @@ function buildAirspace(scene) {
     return tex;
   }
   const u={sky:{value:skyline},field:{value:field()},ready:{value:0},aspect:{value:1.6},roll:{value:0},
-    storm:{value:0},pitch:{value:0},flash:{value:0},mist:{value:0},fogTint:{value:new T.Color()},
+    storm:{value:0},liftLight:{value:0},dawn:{value:0},pitch:{value:0},flash:{value:0},mist:{value:0},fogTint:{value:new T.Color()},
     clearance:{value:0},clock:{value:0},distanceFlown:{value:0},descent:{value:0},yaw:{value:0},
     windowLens:{value:new T.Vector2(1,0)}};
   if(image.complete&&image.naturalWidth)loaded();
   else image.addEventListener('load',loaded,{once:true});
-  const skyCode=`
+  const paletteCode=`
+    uniform float storm,liftLight,dawn;
+    vec3 airColor(vec3 source,vec2 screen){
+      float light=dot(source,vec3(.24,.66,.10));
+      vec2 axis=(screen-vec2(.50,.70))*vec2(1.77,1.);
+      float shaft=exp(-dot(axis,axis)*8.);
+      float horizon=smoothstep(.11,.71,screen.y);
+      float value=clamp(.90*light+.08*horizon+.06*shaft,0.,1.);
+
+      vec3 indigo=mix(vec3(.054,.075,.148),vec3(.21,.32,.49),smoothstep(.10,.81,value));
+      vec3 blue=mix(indigo,vec3(.60,.76,.89),pow(clamp((value-.56)*2.27,0.,1.),1.57));
+      float high=smoothstep(.856,1.,light);
+      blue=mix(blue,vec3(1.,.866,.755),(.67*shaft+.15*horizon)*high);
+      blue+=vec3(.10,.112,.122)*pow(clamp(light,0.,1.),13.)*(.30+.70*horizon);
+
+      vec3 sky=blue;
+      if(storm>.04){
+        // Keep a lighter channel through the storm so the falling crows read in silhouette.
+        float lane=1.-smoothstep(.07,.42,abs(screen.x-.5));
+        vec3 plum=mix(vec3(.098,.070,.143),vec3(.44,.36,.51),smoothstep(.06,.64,value));
+        vec3 crimson=mix(plum,vec3(.58,.252,.26),.70*(1.-lane)*smoothstep(.15,.68,value));
+        vec3 stormLight=mix(vec3(.69,.46,.47),vec3(.73,.71,.80),lane);
+        vec3 stormColor=mix(crimson,stormLight,smoothstep(.20,.72,value));
+        stormColor+=.16*high;
+        vec3 liftColor=mix(indigo,blue,.84);
+        stormColor=mix(stormColor,liftColor,liftLight);
+        sky=mix(blue,stormColor,smoothstep(.04,.86,storm));
+      }
+      if(dawn<=0.)return sky;
+
+      vec3 morning=mix(vec3(.55,.62,.73),vec3(1.,.967,.884),smoothstep(.14,.92,value));
+      morning=mix(morning,vec3(1.,.997,.956),.55*shaft*smoothstep(.57,.97,value));
+      return mix(sky,morning,dawn);
+    }`;
+  const skyCode=paletteCode+`
     uniform sampler2D sky,field;
-    uniform float aspect,roll,storm,pitch,flash,mist,clearance,clock,distanceFlown,descent,yaw,ready;
+    uniform float aspect,roll,pitch,flash,mist,clearance,clock,distanceFlown,descent,yaw,ready;
     uniform vec3 fogTint;
     uniform vec2 windowLens;
     // Keep the skyline and tower haze aligned with the crown preview camera.
@@ -89,7 +124,7 @@ function buildAirspace(scene) {
     vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,1.,1.);}',
     fragmentShader:skyCode+`
       varying vec2 v;
-      void main(){gl_FragColor=vec4(heaven(skyUV(v))+grain()*.019,1.);}`
+      void main(){gl_FragColor=vec4(airColor(heaven(skyUV(v)),v)+grain()*.019,1.);}`
   });
   const sky=new T.Mesh(new T.PlaneGeometry(2,2),skyMat);sky.frustumCulled=false;sky.renderOrder=-1000;scene.add(sky);
 
@@ -165,7 +200,7 @@ function buildAirspace(scene) {
         fog=max(fog,smoothstep(40.,76.,height));
         col=mix(col,bg,fog);
         col=mix(col,fogTint,mist*smoothstep(-92.,-22.,clearance));
-        gl_FragColor=vec4(col+grain()*.026,1.);
+        gl_FragColor=vec4(airColor(col,clip.xy/clip.w*.5+.5)+grain()*.026,1.);
       }`
   });
   const rubble=new T.DodecahedronGeometry(1,0).attributes.position;
@@ -637,9 +672,9 @@ function buildAirspace(scene) {
           seed=centerAge.w;
           density=sizeSlope.w;
         }`,
-      fragmentShader:`
+      fragmentShader:paletteCode+`
         uniform sampler2D field;
-        uniform float clock,storm,mist,flash,aspect;
+        uniform float clock,mist,flash,aspect;
         uniform vec2 windowLens;
         varying vec2 local;
         varying float seed,density;
@@ -667,7 +702,7 @@ function buildAirspace(scene) {
           float side=smoothstep(.14,.64,abs(xy.x)*min(aspect,1.7));
           float path=max(side,.66*smoothstep(.15,.91,-xy.y));
           float alpha=volume*density*(1.-smoothstep(.58,1.,d))*(.061+.939*path)*smoothstep(7.,20.,screen.z);
-          gl_FragColor=vec4(tint,clamp(alpha*(1.-mist),0.,.98));
+          gl_FragColor=vec4(airColor(tint,screen.xy/screen.z*.5+.5),clamp(alpha*(1.-mist),0.,.98));
         }`
     });
     const banks=new T.Mesh(geo,mat);
@@ -718,9 +753,11 @@ function buildAirspace(scene) {
     const clearance=ascent+camera.position.y-CLOUD_TOP;
     const mist=smooth(ascent,0,26)*(1-smooth(clearance,14,36));
     const inCloud=mist*smooth(clearance,-94,-15);
-    scene.fog.color.copy(fog).lerp(dark,T.MathUtils.clamp(storm+pitch*.14,0,1));
+    u.dawn.value=smooth(clearance,-18,29);
+    u.liftLight.value=smooth(ascent,9,76);
+    u.fogTint.value.copy(haze).lerp(stormHaze,T.MathUtils.clamp(storm+pitch*.14,0,1)).convertLinearToSRGB();
+    scene.fog.color.copy(fog).lerp(stormFog,storm*(1-u.liftLight.value)).lerp(dawnFog,u.dawn.value);
     scene.fog.density=.011+.0025*storm+.051*inCloud;
-    u.fogTint.value.copy(scene.fog.color).convertLinearToSRGB();
     u.mist.value=mist*.97;
     u.clearance.value=clearance;
     hemi.intensity=1.35-.46*storm;sun.intensity=1.8-storm+u.flash.value*2;
