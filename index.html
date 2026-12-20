@@ -43,6 +43,7 @@
   <script src="games/ravenfall/game.js" defer></script>
   <script src="art/journey.js" defer></script>
   <script src="games/ravenfall/work-reveal.js" defer></script>
+  <script src="games/ravenfall/mode-switch.js" defer></script>
   <script src="games/ravenfall/portal.js" defer></script>
 </head>
 <body>
@@ -260,14 +261,11 @@
    <span>群鸦</span>
   </button>
 
-  <div id="ravenfall" tabindex="-1">
-    <div id="passage" hidden>
-      <button id="return-site" type="button"><svg viewBox="0 0 24 18" width="21" height="18" aria-hidden="true"><path d="M9 3L3 9 9 15 M3 9H22"/></svg>返回网站</button>
-    </div>
-    <div id="flight" hidden tabindex="-1"></div>
+  <div id="ravenfall" tabindex="-1">    <div id="flight" hidden tabindex="-1"></div>
     <button type="button" id="mode-switch" lang="en" role="switch" aria-label="Flight mode" aria-checked="false" hidden>
-      <span aria-hidden="true">WORK</span>
-      <span aria-hidden="true">FLIGHT</span>
+      <span class="mode-slider" aria-hidden="true"><span class="mode-fill"></span></span>
+      <span class="mode-label mode-label--work" aria-hidden="true"><span class="mode-signal"></span>WORK</span>
+      <span class="mode-label mode-label--flight" aria-hidden="true"><span class="mode-signal"></span>FLIGHT</span>
     </button>
   </div>
   <img id="skyline" alt="" hidden data-src="games/ravenfall/sky.png">

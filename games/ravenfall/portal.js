@@ -1,6 +1,7 @@
 'use strict';
 (()=>{
   const modeSwitch=document.getElementById('mode-switch');
+  const setModeSwitch=initModeSwitch(modeSwitch);
   modeSwitch.hidden=false;
   if(!window.THREE||typeof makeCoronet!=='function'){
     const warn=()=>{const notice=document.getElementById('flight-notice');notice.firstElementChild.textContent='未能加载群鸦，请刷新网页后重试。';notice.hidden=false;};
@@ -10,7 +11,7 @@
   }
   const T=THREE,$=q=>document.querySelector(q),root=document.documentElement;
   const layer=$('#stage'),cast=$('#cast'),go=$('#touch'),badge=$('#dock'),experience=$('#ravenfall');
-  const passage=$('#passage'),back=$('#return-site'),host=$('#flight'),poster=$('#crown-poster');
+  const host=$('#flight'),poster=$('#crown-poster');
   const notice=$('#flight-notice'),sound=$('.ref-sound'),sky=$('#skyline');
   const audio=createFlightAudio();
   const anchor=$('.ring-anchor'),work=$('#work'),lab=$('.lab-art'),about=$('#about-heading');
@@ -366,10 +367,6 @@
     notice.firstElementChild.textContent=text;
     notice.hidden=false;
   }
-  function setModeSwitch(flight,busy=false){
-    modeSwitch.setAttribute('aria-checked',String(flight));
-    modeSwitch.disabled=busy;
-  }
   function setModal(active){
     stay.forEach(el=>el.inert=active);
     if(active){
@@ -448,19 +445,19 @@
       }catch{ownsHistory=false;}
     }
     setModal(true);
-    setModeSwitch(true,true);
     root.dataset.film='intro';viewing=true;
     endPreview(true);
     go.hidden=badge.hidden=true;
-    passage.hidden=false;back.focus({preventScroll:true});
+    experience.focus({preventScroll:true});
     actors.visible=true;view.scene.visible=false;
     if(!resume)prev=performance.now();
     at=0;returning=null;
+    setModeSwitch(true);
     mark();
   }
   function beginFlight(){
     // Both scenes use the same WebGL context, sky, sound and input focus.
-    actors.visible=false;passage.hidden=true;
+    actors.visible=false;
     root.dataset.film='play';
     playing=true;
     game.begin({leader:hero,guide,elapsed:span,clock:span-3.09});
@@ -479,7 +476,6 @@
   function leave(){
     if(!viewing||returning)return;
     ownsHistory=false;
-    passage.hidden=true;
     if(playing)game.stop();
     audio.enable(false);
     setModeSwitch(false,true);
@@ -631,7 +627,6 @@
     mark();
   };
   window.addEventListener('blur',closePreview);
-  back.onclick=exit;
   window.addEventListener('keydown',e=>{
     if(e.metaKey||e.altKey||e.ctrlKey||$('dialog[open]'))return;
     if(!viewing){
@@ -639,10 +634,11 @@
       return;
     }
     if(!playing&&e.key==='Escape'){e.preventDefault();exit();return;}
-    if(!playing&&e.code==='Space'&&e.target!==back){e.preventDefault();return;}
+    if(!playing&&e.code==='Space'&&e.target!==modeSwitch){e.preventDefault();return;}
     if(e.key==='Tab'){
-      const panel=playing?host.shadowRoot:passage;
-      const items=[...panel.querySelectorAll('button'),modeSwitch].filter(b=>b.getClientRects().length&&!b.disabled);
+      const panel=playing?host.shadowRoot:experience;
+      const buttons=playing?[...panel.querySelectorAll('button'),modeSwitch]:[modeSwitch];
+      const items=buttons.filter(b=>b.getClientRects().length&&!b.disabled);
       const first=items[0],last=items.at(-1);
       const focus=panel.activeElement||document.activeElement;
       if(!items.includes(focus)||focus===(e.shiftKey?first:last)){
@@ -697,7 +693,7 @@
       if(Math.abs(scrollY-originY)>1)scrollTo({top:originY,behavior:'instant'});
       modeSwitch.focus({preventScroll:true});
     }
-    passage.hidden=go.hidden=badge.hidden=cast.hidden=true;
+    go.hidden=badge.hidden=cast.hidden=true;
     poster.hidden=false;
     message('3D 画面已中断，请刷新页面重试。');
   });
