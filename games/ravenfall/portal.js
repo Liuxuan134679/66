@@ -687,6 +687,7 @@
   layer.addEventListener('webglcontextlost',event=>{
     clearHover();endPreview();workReveal.clear();
     delete root.dataset.journey;delete root.dataset.crownRail;
+    delete root.dataset.crownReady;
     event.preventDefault();failed=true;ready=queued=false;
     audio.enable(false);setModeSwitch(false);
     if(viewing){
@@ -716,6 +717,7 @@
     renderer.setClearColor(0,0);renderer.autoClear=false;
     resize();window.addEventListener('resize',resize);
     coronet=makeCoronet(T,artwork);foyer.add(coronet.group);
+    root.dataset.crownReady='';
     rest();poster.hidden=true;ready=true;mark();
     if(queued||location.hash==='#fly')enter();
     else if(window.requestIdleCallback)requestIdleCallback(prepare,{timeout:1800});

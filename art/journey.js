@@ -3,7 +3,6 @@
 function createJourney(T, travel) {
   const skills=document.getElementById('skills'), work=document.getElementById('work');
   const lab=document.getElementById('lab');
-  const sky=document.getElementById('portfolio-scroll-sky');
   const ease=(a,b,x)=>smooth(x,a,b);
   // rail distance, x, y, height, bank, pitch, yaw
   const poses=[
@@ -41,7 +40,6 @@ function createJourney(T, travel) {
     const y=mix(mix(.491+.179*dip,cy,across),.496,gather)-.058*Math.sin(gather*Math.PI);
     const idle=1-open;
     const lift=.011*Math.sin(clock*1.2+slide)*idle;
-    sky.style.setProperty('--halo',(night*(1-ease(.23,.74,exit))).toFixed(3));
     const pose={
       x,y:y+lift,lift,w,slide,across,approach,end,night,open,idle,dock:0,zoom:1,weight,
       roll:mix(mix(-.29+.106*dip,roll,across),.12,gather)+idle*(.035*Math.sin(clock*.91)+.026*eyeX),

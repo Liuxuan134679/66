@@ -1,47 +1,174 @@
-.lab-corner-note {display:none}
-@media(min-width:1024px) and (hover:hover) and (pointer:fine) {
-  #lab {border-block-width:0}
+#lab, .lab-atmosphere {
+  --lab-clouds: url("../games/ravenfall/sky.png");
+  --lab-grade:
+    radial-gradient(ellipse at 51% 42%, #30465c20 1%, #1b2f488a 52%, #0c1626ef 100%),
+    linear-gradient(180deg, #0d192baa 0%, #2d435c56 38%, #273c53c2 78%, #101c2cfa 100%);
+}
+#lab {
+  position: relative;
+  isolation: isolate;
+  background: #101925;
+  border-block: 0;
+}
+#lab::before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: 0 0 -1px;
+  pointer-events: none;
+  background: var(--lab-grade), var(--lab-clouds) 49% 36% / cover no-repeat;
+}
+html[data-scroll-sky] #lab::before {display: none}
+
+.lab-atmosphere {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+  opacity: var(--lab-atmosphere, 0);
+}
+.lab-atmosphere::before, .lab-atmosphere::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.lab-atmosphere::before {
+  inset: -8% 0;
+  transform: translateY(var(--lab-drift, 0%));
+  background: var(--lab-grade), var(--lab-clouds) center 45% / cover no-repeat;
+}
+.lab-atmosphere::after {
+  inset: 0;
+  background:
+    linear-gradient(90deg, #0b1628ae, transparent 31% 70%, #0b1424ad),
+    radial-gradient(ellipse 32% 47% at 51% 43%, #f0d5af35, #9eb3cc18 51%, transparent 100%),
+    linear-gradient(0deg, #0b1422a6, transparent 35% 80%, #0a12214d);
+}
+
+#lab .lab-layout {
+  --lab-edge: clamp(22px, 2.8vw, 60px);
+  --lab-top: max(76px, 10svh);
+  --lab-bottom: max(86px, 11svh, calc(env(safe-area-inset-bottom) + 65px));
+  width: calc(100% - 2 * var(--lab-edge));
+  min-height: 100svh;
+  padding: var(--lab-top) 0 var(--lab-bottom);
+  grid-template: "title" auto "art" minmax(min-content, 1fr) "copy" auto / minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+}
+.lab-title {
+  position: relative;
+  grid-area: title;
+  z-index: 1;
+}
+#lab .lab-title .chapter-label {
+  color: inherit;
+  font-size: 11px;
+  letter-spacing: .075em;
+  opacity: .8;
+}
+#lab-heading {
+  margin-top: clamp(16px, 2.6svh, 29px);
+  font: 500 clamp(56px, 13.5vw, 100px)/.98 "Songti SC", "STSong", SimSun, "Noto Serif CJK SC", serif;
+  letter-spacing: -.055em;
+}
+.lab-wordmark {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  transform: translate(-50%, -50%);
+  font: italic 400 min(20vw, 18svh)/.82 var(--serif);
+  letter-spacing: .012em;
+  white-space: nowrap;
+  pointer-events: none;
+  color: #d4e1ef;
+  opacity: .25;
+}
+#lab {scroll-margin-top: calc(-1 * var(--nav-h))}
+#lab .lab-art {
+  grid-area: art;
+  width: min(66vw, 42svh, 460px);
+  justify-self: center;
+  pointer-events: none;
+}
+html:not([data-crown-ready]) #lab .lab-art {
+  background: url("../games/ravenfall/crown.png") center / contain no-repeat;
+}
+#lab .lab-copy {
+  grid-area: copy;
+  justify-self: start;
+}
+#lab .lab-copy > p {
+  font: 400 clamp(17px, 3.5vw, 22px)/1.52 "Songti SC", "STSong", SimSun, "Noto Serif CJK SC", serif;
+  letter-spacing: .02em;
+  color: inherit;
+}
+#lab .lab-link {
+  gap: 24px;
+  padding: 0 16px;
+  margin-top: 17px;
+  min-height: 44px;
+  border: 1px solid color-mix(in srgb, currentColor 63%, transparent);
+  border-radius: 3px;
+  background: #101b2938;
+  font: 600 13px/1.2 var(--sans);
+  letter-spacing: .06em;
+}
+#lab .lab-link span {
+  font: 400 16px/1 var(--sans);
+  transition: transform .24s var(--ease);
+}
+#lab .lab-link:is(:hover, :focus-visible) {color: #f0d194}
+#lab .lab-link:is(:hover, :focus-visible) span {transform: translate(2px, -2px)}
+
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
   #lab .lab-layout {
-    --lab-frame:min(45vw,67svh,720px);
-    --lab-side:min(28vw,23rem,calc((100% - var(--lab-frame)) / 2 - 20px));
-    --lab-safe-top:max(calc(var(--nav-h) + 22px),9.6svh);
-    display:block;position:relative;isolation:isolate;
-    min-block-size:100svh;block-size:100svh;padding:0;
+    --lab-frame: min(45vw, 67svh, 720px);
+    display: block;
+    isolation: isolate;
+    min-height: 100svh;
+    height: 100svh;
+    padding: 0;
   }
-  #lab .lab-copy {display:contents;position:static}
-  #lab .lab-copy>*,#lab .lab-art {position:absolute;z-index:1}
-  #lab .lab-copy .chapter-label {
-    top:var(--lab-safe-top);left:0;display:flex;align-items:center;
-    min-height:24px
+  #lab .lab-title, #lab .lab-copy, #lab .lab-art {position: absolute}
+  #lab .lab-title {
+    left: 0;
+    top: max(calc(var(--nav-h) + 23px), 13svh);
   }
-  #lab .lab-copy h2 {
-    top:max(calc(var(--lab-safe-top) + 62px),21.8svh);left:0;
-    inline-size:var(--lab-side);max-inline-size:none;margin:0;
-    font:600 clamp(34px,3.36vw,67px)/1.17 "Noto Serif SC","Songti SC","SimSun",Georgia,serif;
-    letter-spacing:-.065em;text-wrap:balance;
-  }
-  #lab .lab-copy>p:not(.chapter-label) {
-    bottom:15.7svh;right:0;inline-size:var(--lab-side);max-inline-size:none;
-    margin:0;text-align:right;color:inherit;
-    font:400 clamp(20px,2.14vw,43px)/1.28 "Noto Serif SC","Songti SC","SimSun",Georgia,serif;
-    letter-spacing:-.042em;text-wrap:balance;
-  }
-  #lab .lab-copy .lab-link {
-    top:calc(var(--lab-safe-top) - 7px);right:0;
-    gap:10px;padding:.4em 0;min-height:35px;margin:0;
-    font:600 12px/1.2 var(--sans);letter-spacing:.025em;
-  }
-  #lab .lab-copy .lab-corner-note {
-    display:block;bottom:clamp(32px,5.4svh,70px);left:0;
-    font:600 11px/1.35 var(--sans);letter-spacing:.08em;color:inherit;opacity:.77;
-  }
+  #lab-heading {font-size: clamp(64px, min(8.1vw, 14svh), 142px)}
   #lab .lab-art {
-    top:50%;left:50%;translate:-50% -50%;
-    width:var(--lab-frame);aspect-ratio:1;margin:0;z-index:0;pointer-events:none;
+    width: var(--lab-frame);
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
   }
-  @media(max-height:590px) {
-    #lab .lab-layout {--lab-safe-top:max(calc(var(--nav-h) + 15px),9.6svh)}
-    #lab .lab-copy h2 {font-size:clamp(28px,3.1vw,48px)}
-    #lab .lab-copy>p:not(.chapter-label) {font-size:clamp(17px,2vw,29px)}
+  .lab-wordmark {
+    top: 54%;
+    font-size: min(18vw, 31svh);
+    opacity: calc(.30 * var(--lab-copy-alpha, 1));
   }
+  #lab .lab-copy {
+    right: 0;
+    bottom: max(79px, 12svh);
+    width: min(25vw, 18rem);
+    text-align: right;
+  }
+  #lab .lab-copy > p {
+    font-size: clamp(18px, min(1.72vw, 3.1svh), 30px);
+    line-height: 1.44;
+  }
+  #lab .lab-title, #lab .lab-copy {
+    opacity: var(--lab-copy-alpha, 1);
+    transform: translateY(var(--lab-copy-rise, 0px));
+  }
+  #lab[data-copy-fading] .lab-copy:not(:focus-within) {pointer-events: none}
+  #lab .lab-copy:focus-within {opacity: 1; transform: none}
+}
+
+@media (max-height: 620px) and ((max-width: 1023px) or (hover: none) or (pointer: coarse)) {
+  #lab .lab-layout {--lab-top: max(66px, var(--nav-h)); --lab-bottom: 76px; gap: 8px}
+  #lab .lab-title h2 {margin-top: 12px; font-size: clamp(38px, 10svh, 62px)}
+  #lab .lab-art {width: min(62vw, 31svh, 360px, max(64px, calc(100svh - 285px)))}
+  #lab .lab-copy > p {font-size: 16px}
+  #lab .lab-link {margin-top: 10px}
 }

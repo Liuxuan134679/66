@@ -12,6 +12,7 @@
   }
   #portfolio-scroll-sky::after {
     content:"";position:absolute;inset:0 var(--sky-edge);pointer-events:none;
+    opacity:var(--sky-grid-alpha,1);
     background:repeating-linear-gradient(90deg,var(--sky-grid,var(--grid)) 0 1px,transparent 1px calc(100% / 12));
     border-right:1px solid var(--sky-grid,var(--grid));
   }

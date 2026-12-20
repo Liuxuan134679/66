@@ -10,13 +10,16 @@
   const backdrop = document.createElement('div');
   backdrop.id = 'portfolio-scroll-sky';
   backdrop.setAttribute('aria-hidden','true');
+  const atmosphere = document.createElement('div');
+  atmosphere.className = 'lab-atmosphere';
+  backdrop.append(atmosphere);
   main.prepend(backdrop);
   root.setAttribute('data-scroll-sky-ready','');
   const tones = {
     paper:[[239,238,232],[239,238,232]],
-    dusk:[[119,107,155],[231,164,128]],
-    night:[[5,6,26],[14,10,38]],
-    dawn:[[170,166,208],[241,194,173]]
+    dusk:[[91,107,130],[155,165,176]],
+    night:[[14,23,36],[23,37,54]],
+    dawn:[[147,162,178],[218,208,191]]
   };
   const clamp = (n,lo=0,hi=1)=>Math.min(hi,Math.max(lo,n));
   const ease = t=>t*t*(3-2*t);
@@ -39,6 +42,7 @@
   }
   function clear() {
     root.removeAttribute('data-scroll-sky');
+    delete lab.dataset.copyFading;
     for(const [el,props] of save) for(const key of Object.keys(props)) el.style.removeProperty(key);
     save.clear();
   }
@@ -57,9 +61,18 @@
     const returnStart = clamp((c.top-a.top)/h-.24,.35,.92);
     const returnProgress = step(returnStart,.18,c.top/h);
     const amount=enter*(1-returnProgress);
-    const blend=chase(returnProgress>0?tones.dawn:tones.dusk,tones.night,amount);
+    const blend=colors(chase(tones.dusk,tones.night,enter),chase(tones.dawn,tones.night,1-returnProgress),returnProgress);
     write(backdrop,'--sky-top',rgb(blend[0]));
     write(backdrop,'--sky-bottom',rgb(blend[1]));
+    const skyReveal=step(.69,.0,a.top/h)*(1-step(.86,.29,c.top/h));
+    const labScroll=clamp(-a.top/Math.max(1,a.height-h));
+    const copy=step(.51,.06,a.top/h)*(1-step(.80,.24,c.top/h));
+    lab.toggleAttribute('data-copy-fading',copy<.24);
+    write(backdrop,'--lab-atmosphere',skyReveal.toFixed(3));
+    write(backdrop,'--lab-drift',((.5-labScroll)*3.6).toFixed(2)+'%');
+    write(backdrop,'--sky-grid-alpha',(1-.93*skyReveal).toFixed(3));
+    write(lab,'--lab-copy-alpha',copy.toFixed(3));
+    write(lab,'--lab-copy-rise',((1-copy)*12).toFixed(2)+'px');
     const opacity=(.073-(.073-.052)*amount).toFixed(3);
     write(backdrop,'--sky-grid',amount>.58?'rgba(215,218,255,'+opacity+')':'rgba(48,50,41,'+opacity+')');
     for (const [el,label,position] of [[work,'work',.66],[lab,'lab',a.top/h+.36],[contact,'contact',c.top/h+.46]]) {
